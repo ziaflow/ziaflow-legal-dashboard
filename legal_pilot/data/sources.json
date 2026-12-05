@@ -1,0 +1,72 @@
+{
+  "chapter24": {
+    "url": "https://www.azleg.gov/legtext/57leg/1r/laws/0024.htm",
+    "retrieved_at": "2026-12-05T21:52:52.855782+00:00",
+    "sha256": "3941374443625374c200dd1a028b8e8effb48b0331cfacd8ba069ef94f68a5c9"
+  },
+  "effective_dates": {
+    "url": "https://www.azleg.gov/general-effective-dates/",
+    "retrieved_at": "2026-12-05T21:52:53.507697+00:00",
+    "sha256": "bdaf516d522d9ffc5f3ff19397a2c28fc83a61d934837232501a14ad80c7f2bd"
+  },
+  "constitution": {
+    "url": "https://www.azleg.gov/const/4/1.p1.htm",
+    "retrieved_at": "2026-12-05T21:58:08.475335+00:00",
+    "sha256": "5b6711f85151dba4dab6d45252b448e648bfa8c7c25d5c019ebde00c0fc177a7"
+  },
+  "civil_amendments": {
+    "url": "https://www.azcourts.gov/rules/Recent-Amendments/Rules-of-Civil-Procedure",
+    "retrieved_at": "2026-12-05T21:56:52.822397+00:00",
+    "sha256": "447ddbdc4bff05a700d0276412cb398951391aab45fc66cf9897c37a746e7daf"
+  },
+  "appellate_amendments": {
+    "url": "https://www.azcourts.gov/rules/Recent-Amendments/Rules-of-Civil-Appellate-Procedure",
+    "retrieved_at": "2026-12-05T21:56:53.108235+00:00",
+    "sha256": "036760eca8ed8f3edb4c501b0a647cefef561e8fd9bae1a3f83a52ce0918ae26"
+  },
+  "local_amendments": {
+    "url": "https://www.azcourts.gov/rules/Recent-Amendments/More-Rules/Local-Rules-of-Practice-for-the-Superior-Courts",
+    "retrieved_at": "2026-12-05T21:56:52.835318+00:00",
+    "sha256": "cb20e8d425b59a4905daf6b10fa0bfd4a9e8ec0648bd54f6f1399a0ac25a6be7"
+  },
+  "maricopa_orders": {
+    "url": "https://www.superiorcourt.maricopa.gov/SuperiorCourt/AdministrativeOrders/Index.aspx",
+    "retrieved_at": "2026-12-05T21:56:51.626698+00:00",
+    "sha256": "9fbdba15b91a81388212692013c3f715e2c1b3775a719fa99728aba8811ecb56"
+  },
+  "division_one_rules": {
+    "url": "https://coa1.azcourts.gov/Resources/Rules",
+    "retrieved_at": "2026-12-05T21:56:51.886701+00:00",
+    "sha256": "2013e0e7b8f7cc5b325068baa9da6d37a11cb2153599ecffa9a602e3f2536a90"
+  },
+  "current_statute": {
+    "url": "https://www.azleg.gov/ars/14/03971.htm",
+    "retrieved_at": "2026-12-05T21:52:52.870403+00:00",
+    "sha256": "8628b5c3dc6aab757fc4fb1964780a03450cc7d0745ab795eb140dda875b25dc"
+  },
+  "statute_index": {
+    "url": "https://www.azleg.gov/arstitle/",
+    "retrieved_at": "2026-12-05T21:53:28.844150+00:00",
+    "sha256": "aa4ba11e91a1a71f679da794df462148895f0c1d71a51c0cc7e03645617fa886"
+  },
+  "session_index": {
+    "url": "https://www.azleg.gov/SessionLaws/",
+    "retrieved_at": "2026-12-05T21:53:28.840150+00:00",
+    "sha256": "686faddc1290cac077ba8287a58d5e706be2c782407033e085aa9159c179ac8e"
+  },
+  "rule_amendments": {
+    "url": "https://www.azcourts.gov/rules/recent-amendments",
+    "retrieved_at": "2026-12-05T21:53:29.753772+00:00",
+    "sha256": "01da46d75aa7f1c092427c526ffc8d127e5337d42c23b8f64155299f8632b605"
+  },
+  "maricopa_directory": {
+    "url": "https://superiorcourt.maricopa.gov/llrc/arizona-court-rules-and-orders/",
+    "retrieved_at": "2026-12-05T21:53:28.560146+00:00",
+    "sha256": "48da856f725e438191993cffbc55ef42ff06571d43f8aba0b871a52cb1125248"
+  },
+  "division_one_guide": {
+    "url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+    "retrieved_at": "2026-12-05T21:53:28.628083+00:00",
+    "sha256": "f2eaaf3dee05672b9309594f710a3426bb9bbe329da6fb499132df699f760405"
+  }
+}
