@@ -163,3 +163,38 @@ question history. Use synthetic inputs. No live MCP is configured.
 Run `QA_PYTHON=python npm test` from the activated environment to repeat the
 localhost endpoint checks, including CLI parity, abstention, and outage.
 Run the Python suite above to check the authority resolver independently.
+
+### Optional CourtListener opinion discovery
+
+`legal_pilot.courtlistener.CourtListenerDiscovery()` is disabled by default.
+An approved backend may construct it with `enabled=True` and inject an
+existing API token through its server-side secret manager. No dashboard,
+CLI, or authority-resolver path instantiates this client. The only public
+operation, `search_public_citation`, accepts a standalone Arizona or Pacific
+reporter citation. Use it only for explicitly approved public case citations.
+No question text, case names, docket numbers, or matter data are sent.
+
+The adapter uses the fixed hosted MCP URL and the documented `Token`
+authentication scheme, with a direct TLS connection and no redirect follow.
+It calls only `search` with `type: o` and Arizona state appellate and tax
+court filters, requests at most five results, and verifies the returned
+court, citation, and opinion path. It returns discovery links and metadata
+for primary-source follow-up. Verify the opinion, publication status, and
+subsequent treatment independently before relying on a lead. Opinion-text
+fetch, RECAP, dockets, wiki, pagination, and write tools are outside this
+slice. The CourtListener token itself grants broader account access, so
+the adapter's allowlist limits requests made by this code only.
+
+Sources: [Free Law Project M2M guide](https://wiki.free.law/c/courtlistener/help/api/mcp/machine-to-machine-m2m-access-with-api-tokens),
+[hosted MCP documentation](https://github.com/freelawproject/courtlistener-mcp/blob/b2fd5f58b0d56a07e80fac8d4d053f55aed3c4ab/MCP_README.md),
+and [search schema](https://github.com/freelawproject/courtlistener-mcp/blob/b2fd5f58b0d56a07e80fac8d4d053f55aed3c4ab/docs/mcp_tools/search.md).
+
+Run the local smoke tests with
+`python -m unittest discover -s tests -p test_courtlistener.py -v`.
+The loopback fixture exercises the documented initialize/notification/call
+sequence, JSON and SSE responses, text-content result shape, fail-closed
+configuration, and redirect, size, timeout and opinion-only guards.
+The hosted endpoint has not been tested. A future authenticated smoke test
+requires separate approval, an already provisioned server-side token, and
+one approved public Arizona reporter citation. Confirm the returned lead
+against the issuing court and save only pass/fail and non-sensitive metadata.
