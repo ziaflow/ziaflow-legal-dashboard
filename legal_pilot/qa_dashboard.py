@@ -1,6 +1,5 @@
 """Read one bounded local dashboard request on stdin."""
 from datetime import date
-import json
 import sys
 from typing import Annotated
 
@@ -15,14 +14,16 @@ class Question(Record):
     as_of: date | None = None
 
 
-def main():
+def answer_request(body: bytes) -> Reply:
     try:
-        request = Question.model_validate_json(sys.stdin.buffer.read(4097))
+        request = Question.model_validate_json(body)
     except ValidationError:
-        reply = Reply(status="clarify", message="Enter a short question and, if provided, a valid as-of date.")
-    else:
-        reply = answer(request.question, as_of=request.as_of)
-    print(reply.model_dump_json())
+        return Reply(status="clarify", message="Enter a short question and, if provided, a valid as-of date.")
+    return answer(request.question, as_of=request.as_of)
+
+
+def main():
+    print(answer_request(sys.stdin.buffer.read(4097)).model_dump_json())
 
 
 if __name__ == "__main__":

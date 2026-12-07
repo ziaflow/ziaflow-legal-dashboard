@@ -208,3 +208,45 @@ The hosted endpoint has not been tested. A future authenticated smoke test
 requires separate approval, an already provisioned server-side token, and
 one approved public Arizona reporter citation. Confirm the returned lead
 against the issuing court and save only pass/fail and non-sensitive metadata.
+
+### Separate protected Vercel preview
+
+The hosting package contains the historical Q&A page, its two static assets,
+and one Python 3.12 Function for `POST /api/qa`. It reuses the offline
+resolver and archived Chapter 24 data. Its route allowlist exposes only
+`/`, `/qa`, `/qa.js`, `/styles.css`, and `/api/qa`. The archive is bundled
+for the Function only. The localhost Node server remains a separate entry
+point. The package contains no CourtListener adapter, demo matter records,
+or live provider configuration.
+
+For the release operator:
+
+1. Prepare a **separate** Vercel project. Before uploading the package, enable
+   **Vercel Authentication** with **All Deployments** protection, limit access
+   to intended reviewers, and confirm no protection exceptions or bypass links
+   apply. This package relies on project-level Deployment Protection for all
+   routes. Stop if the project cannot enforce it. See
+   [Vercel Deployment Protection](https://vercel.com/docs/deployment-protection).
+2. From the tested checkout, package into a new directory outside the repo.
+
+   ```sh
+   python3.12 hosting/vercel/package_demo.py --out /tmp/ziaflow-qa-preview
+   ```
+
+3. In that directory, link the already protected project with
+   `vercel link --project <protected-qa-project>`. Confirm the linked project
+   and its protection settings, then run `vercel deploy` for a Preview.
+   Upload only the staged directory. Production promotion is outside this
+   handoff. No legal provider credentials are needed.
+4. On the returned Preview URL, verify in a signed-out browser that the
+   HTML and both assets require authentication. Confirm an unauthenticated
+   JSON POST to `/api/qa` cannot return a Q&A reply. After authentication,
+   run both dated examples and check their official citations, then submit
+   an ambiguous question and verify citations clear. Confirm `/app.js`,
+   `/data.js`, and `/legal_pilot/data/chapter24.html` return 404 when signed in.
+   Share only the protected URL after those checks pass.
+
+Run `python -m unittest discover -s tests -p test_vercel_demo.py -v` to
+rebuild the allowlisted project and validate the WSGI endpoint locally.
+Project-level authentication and Preview routing require the operator's
+protected Preview smoke check.
