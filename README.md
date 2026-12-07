@@ -126,6 +126,16 @@ against the matching passage through the local authority resolver. It asks
 for dates or court details where applicable and abstains for unsupported
 questions, real matters, advice, strategy, and deadline calculations.
 
+For the real-property affidavit threshold, ask
+`python -m legal_pilot.qa "What was Arizona's real-property affidavit valuation threshold on 2025-09-27?"`
+or paste that question into the dashboard. The verified archive covers the
+same September 25–27 window. The threshold in A.R.S. § 14-3971(E)(1)(a)
+changed from $100,000 to $300,000 on September 26, 2025. This subsection
+values Arizona real property as of the date of death, after liens and
+encumbrances. A general question about the property threshold without a
+property type or pinpoint prompts clarification. Eligibility questions
+remain outside the pilot.
+
 ### Optional read-only research boundary
 
 The CLI works offline. No live legal MCP endpoint is configured. The

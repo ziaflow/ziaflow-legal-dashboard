@@ -11,11 +11,12 @@ CHAPTER = "https://www.azleg.gov/legtext/57leg/1r/laws/0024.htm"
 DATES = "https://www.azleg.gov/general-effective-dates/"
 CITATION = "A.R.S. § 14-3971"
 AMENDMENT_DATE = date(2025, 9, 26)
-PINS = ("(b)(2)(a)", "(b)(2)(b)")
+PERSONAL_PINS = ("(b)(2)(a)", "(b)(2)(b)")
+REAL_PIN = "(e)(1)(a)"
 
 _THRESHOLD = re.compile(
     r"(?:what (?:is|was) (?:the )?)?(?:(?P<region>arizona|az|nevada|nv|california|ca)(?:'s)? )?"
-    r"(?:small[- ]estate )?personal[- ]property threshold"
+    r"(?:small[- ]estate )?(?:(?P<property>personal|real)[- ])?property(?: affidavit)?(?: valuation)? threshold"
     r"(?: (?:in|under) (?P<citation>(?:a\.?\s*r\.?\s*s\.?\s*)?§?\s*\d+[-–]\d+"
     r"(?:\.\d+)?(?:\s*\([a-z0-9]+\))*))?"
     r"(?: (?:on|as of) (?P<day>\d{4}-\d{2}-\d{2}))?", re.I,
@@ -27,6 +28,14 @@ _RULE = re.compile(
     re.I,
 )
 _CLAUSE = re.compile(r"does not exceed (\$[1-9]\d{0,2}(?:,\d{3})*) as valued as of the date of (death|the affidavit)\.$")
+
+
+_REAL_CLAUSE = re.compile(
+    r"^\(a\) An application or petition for the appointment of a personal representative is not pending "
+    r"and a personal representative has not been appointed in any jurisdiction and the "
+    r"value of all real property in the decedent's estate located in this state, less liens and encumbrances "
+    r"against the real property, does not exceed (\$[1-9]\d{0,2}(?:,\d{3})*) as valued at the date of death\."
+)
 
 
 class Evidence(Record):
@@ -81,8 +90,17 @@ def answer(question: str, *, as_of: date | None = None,
     if threshold and threshold["citation"]:
         raw = threshold["citation"].strip().lstrip("§").strip()
         citation, pin = normalize(f"A.R.S. § {raw}" if raw[0].isdigit() else raw)
-        if citation != CITATION or (pin and pin not in PINS):
+        if citation != CITATION or (pin and pin not in (*PERSONAL_PINS, REAL_PIN)):
             return Reply(status="abstain", message="That statute or subsection is outside the verified corpus.")
+    real_property = False
+    if threshold:
+        requested = (threshold["property"] or "").casefold()
+        if not requested and not pin:
+            return Reply(status="clarify", message="Do you mean personal property or real property?")
+        real_property = requested == "real" or (not requested and pin == REAL_PIN)
+        if pin and (pin == REAL_PIN) != real_property:
+            return Reply(status="clarify", message="Do you mean personal property or real property? "
+                         "The property type and cited subsection differ.")
     match = threshold or rule
     try:
         explicit_date = date.fromisoformat(match["day"]) if match["day"] else None
@@ -105,7 +123,9 @@ def answer(question: str, *, as_of: date | None = None,
         return Reply(status="abstain", as_of=day, message="The local authority source could not be verified.")
     evidence = []
     amounts = []
-    for locator, valuation in zip(PINS, ("death", "the affidavit"), strict=True):
+    locations = ((REAL_PIN, "death"),) if real_property else tuple(zip(PERSONAL_PINS, ("death", "the affidavit")))
+    historical = day < AMENDMENT_DATE
+    for locator, valuation in locations:
         if pin and pin != locator:
             continue
         result = resolve(records, citation + locator, "AZ", day)
@@ -114,13 +134,15 @@ def answer(question: str, *, as_of: date | None = None,
             return Reply(status="abstain", as_of=day, message=(
                 "The archived source has no unique verified version for that citation and date."
             ))
-        clause = _CLAUSE.search(result.passages[0].text)
-        if (not clause or clause[2] != valuation or clause[1] !=
-                ("$75,000" if day < AMENDMENT_DATE else "$200,000")
+        pattern = _REAL_CLAUSE if real_property else _CLAUSE
+        clause = pattern.search(result.passages[0].text)
+        expected = (("$100,000" if historical else "$300,000") if real_property
+                    else ("$75,000" if historical else "$200,000"))
+        if (not clause or clause[1] != expected or (not real_property and clause[2] != valuation)
                 or check_quote(result, clause[0]) != Status.PASS):
             return Reply(status="abstain", as_of=day, message="The passage does not verify the threshold.")
         amounts.append(f"{clause[1]} as of the date of {valuation}")
-        evidence.append(Evidence(citation=citation + "(B)" + locator[3:],
+        evidence.append(Evidence(citation=citation + locator[:3].upper() + locator[3:],
                                  url=result.authority.source.url, snapshot_sha256=result.authority.source.sha256,
                                  quote=clause[0]))
 
@@ -137,12 +159,23 @@ def answer(question: str, *, as_of: date | None = None,
                          research="unconfirmed")
         research_status = "configured_mcp_corroborated"
 
+    if real_property:
+        message = (
+            "The affidavit threshold under subsection (E)(1)(a) is " + amounts[0]
+            + " for all Arizona real property in the estate, after liens and encumbrances. "
+              "This subsection applies where no application or petition to appoint a personal representative "
+              "is pending and none has been appointed in any jurisdiction. "
+              "The threshold is one of several statutory conditions."
+        )
+    else:
+        message = (
+            "The statute caps the value of personal property, after liens and encumbrances, at "
+            + " or ".join(amounts)
+            + ". Which valuation date applies depends on the personal representative provisions. "
+              "The threshold is one of several statutory conditions."
+        )
     return Reply(status="answered", as_of=day, amendment_effective=AMENDMENT_DATE, date_source=DATES,
-                 evidence=tuple(evidence), research=research_status,
-                 message="The statute caps the value of personal property, after liens and encumbrances, at "
-                         + " or ".join(amounts)
-                         + ". Which valuation date applies depends on the personal representative provisions. "
-                           "The threshold is one of several statutory conditions.")
+                 evidence=tuple(evidence), research=research_status, message=message)
 
 
 def main():

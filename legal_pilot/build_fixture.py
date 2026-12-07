@@ -48,10 +48,18 @@ def chapter_versions(source: Snapshot, payload: bytes) -> tuple[Authority, ...]:
     candidates = [texts for texts in parser.paragraphs if "$75,000" in texts[0]]
     if len(candidates) != 2 or any("$75,000" not in old or "$200,000" not in new for old, new in candidates):
         raise ValueError("Chapter 24 markup did not yield both threshold amendments")
+    real_property = [
+        texts for texts in parser.paragraphs
+        if texts[0].startswith("(a) ") and "value of all real property" in texts[0]
+    ]
+    if (len(real_property) != 1 or "$100,000" not in real_property[0][0]
+            or "$300,000" not in real_property[0][1]):
+        raise ValueError("Chapter 24 markup did not yield the real-property amendment")
     records = []
     for index, (start, end) in enumerate((("2025-09-25", "2025-09-26"), ("2025-09-26", "2025-09-28"))):
         passages = tuple(Passage(locator=f"(b)(2)({letter})", text=texts[index])
                          for letter, texts in zip("ab", candidates, strict=True))
+        passages += (Passage(locator="(e)(1)(a)", text=real_property[0][index]),)
         records.append(Authority(citation="A.R.S. § 14-3971", jurisdiction="AZ", source=source,
                                  start=start, end=end, passages=passages, verified=True))
     records.append(records[-1].model_copy(update={"citation": "2025 Laws, Chapter 24"}))

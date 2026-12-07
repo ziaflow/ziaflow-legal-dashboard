@@ -71,3 +71,22 @@ test('a missing resolver reports an outage without exposing process details', op
   assert.equal(response.status, 503);
   assert.deepEqual(await response.json(), { error: 'The local authority resolver is unavailable.' });
 });
+
+test('real-property endpoint returns only the applicable subsection and clarifies ambiguity', options, async t => {
+  const { submit } = await openDashboard(t);
+  for (const [as_of, amount] of [['2025-09-25', '$100,000'], ['2025-09-26', '$300,000']]) {
+    const response = await submit({ question: 'What was the real-property affidavit valuation threshold?', as_of });
+    assert.equal(response.status, 200);
+    const reply = await response.json();
+    assert.equal(reply.status, 'answered');
+    assert.ok(reply.message.includes(amount));
+    assert.deepEqual(reply.evidence.map(e => e.citation), ['A.R.S. § 14-3971(E)(1)(a)']);
+    assert.equal(reply.evidence[0].url, 'https://www.azleg.gov/legtext/57leg/1r/laws/0024.htm');
+  }
+  const reply = await (await submit({
+    question: 'What was the property threshold?', as_of: '2025-09-27',
+  })).json();
+  assert.equal(reply.status, 'clarify');
+  assert.match(reply.message, /personal property or real property/);
+  assert.deepEqual(reply.evidence, []);
+});

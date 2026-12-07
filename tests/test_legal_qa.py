@@ -27,6 +27,37 @@ class LegalQATests(unittest.TestCase):
                     self.assertIn(amount, item.quote)
                     self.assertEqual(item.url, CHAPTER)
 
+    def test_real_property_threshold_and_exact_subsection(self):
+        for day, amount in [(25, "$100,000"), (26, "$300,000"), (27, "$300,000")]:
+            with self.subTest(day=day):
+                reply = answer(f"What was Arizona's real-property affidavit valuation threshold on 2025-09-{day}?")
+                self.assertEqual(reply.status, "answered")
+                self.assertEqual(reply.amendment_effective, date(2025, 9, 26))
+                self.assertIn(f"{amount} as of the date of death", reply.message)
+                self.assertEqual(len(reply.evidence), 1)
+                self.assertEqual(reply.evidence[0].citation, "A.R.S. § 14-3971(E)(1)(a)")
+                self.assertEqual(reply.evidence[0].url, CHAPTER)
+                self.assertIn(f"does not exceed {amount} as valued at the date of death", reply.evidence[0].quote)
+        outside = answer("What was the real property threshold on 2025-09-28?")
+        self.assertEqual(outside.status, "abstain")
+        self.assertFalse(outside.evidence)
+
+    def test_property_type_clarification_and_eligibility_abstention(self):
+        for question in (
+            "What was the property valuation threshold on 2025-09-27?",
+            "What was the personal property threshold under § 14-3971(E)(1)(a)?",
+        ):
+            with self.subTest(question=question):
+                reply = answer(question, as_of=DAY)
+                self.assertEqual(reply.status, "clarify")
+                self.assertIn("personal property or real property", reply.message)
+                self.assertFalse(reply.evidence)
+        self.assertEqual(answer("What was the property threshold under § 14-3971(E)(1)(a)?",
+                                as_of=DAY).status, "answered")
+        eligibility = answer("Do I qualify for the real property affidavit if I inherited a home?")
+        self.assertEqual(eligibility.status, "abstain")
+        self.assertFalse(eligibility.evidence)
+
     def test_scope_and_targeted_clarifications(self):
         for question, status, phrase in [
             (QUESTION, "clarify", "as-of date"),
