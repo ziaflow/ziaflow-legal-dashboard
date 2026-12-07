@@ -105,3 +105,41 @@ Platform `main` at `fef5046` had no Node test manifest.
 Platform feature branch `eedb317` passed its six unit tests and references this
 dashboard as a submodule. The agents checkout at `01fcdc4` contained separate
 runtime tooling. The legal dashboard owns this standalone slice.
+
+## Arizona legal Q&A CLI
+
+After installing the pilot dependencies above, run one general question.
+
+```sh
+python -m legal_pilot.qa "What was Arizona's personal property threshold on 2025-09-27?"
+python -m legal_pilot.qa "What was the personal property threshold?" --as-of 2025-09-25
+python -m legal_pilot.qa "What does Maricopa Civil Rule 7.1 require?" --as-of 2025-09-27
+python -m unittest discover -s tests -v
+```
+
+The first two commands report $200,000 and $75,000, respectively, with
+A.R.S. § 14-3971(B)(2)(a)–(b) evidence from Chapter 24. The corpus covers
+September 25–27, 2025 for this question. Specify a date in ISO format or use
+`--as-of`. The third command abstains because the rule registry is still
+unverified. The CLI uses a fixed question grammar and verifies each answer
+against the matching passage through the local authority resolver. It asks
+for dates or court details where applicable and abstains for unsupported
+questions, real matters, advice, strategy, and deadline calculations.
+
+### Optional read-only research boundary
+
+The CLI works offline. No live legal MCP endpoint is configured. The
+handoff identifies a community Arizona statutes MCP and CourtListener as
+research candidates. Neither is authorized for this implementation.
+A deployment can supply a `ReadOnlyMCP` instance to `qa.answer` only after
+approving an exact endpoint and its read-only `lookup_authority` tool.
+The adapter implements the JSON-response subset of MCP Streamable HTTP
+(2025-06-18). The tool receives a canonical citation, jurisdiction and ISO
+as-of date. It must return an evidence list in
+`structuredContent.evidence` with citation, URL, snapshot SHA-256 and
+exact quote for each matching passage. The adapter ignores free-form
+tool content. A failed request or disagreement causes that configured
+run to abstain. The adapter corroborates existing verified passages
+and cannot add new authority. Tests use a synthetic loopback MCP server.
+Live research, authentication, and independently verified court rule
+coverage remain integration work.
