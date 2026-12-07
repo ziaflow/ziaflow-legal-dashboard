@@ -27,11 +27,16 @@
     </header>
     <div class="content qa-content">
       <h1>Arizona legal Q&amp;A</h1>
-      <p class="qa-intro">Ask a general question using synthetic facts only. The local archive currently covers the small-estate personal- and real-property thresholds for September 25–27, 2025.</p>
+      <p class="qa-intro">The offline archive covers Arizona small-estate personal- and real-property thresholds for September 25–27, 2025. Use synthetic questions only. Eligibility determinations, filing deadlines, and unverified court rules are outside scope.</p>
       <section class="panel" aria-labelledby="question-heading">
         <div class="panel-head"><h2 id="question-heading">Ask a question</h2></div>
         <div class="panel-body">
           <form id="qa-form">
+            <fieldset class="qa-examples">
+              <legend>Historical examples</legend>
+              <button class="btn ghost" type="button" data-question="What was the personal-property threshold?" data-as-of="2025-09-27">Personal-property threshold <time datetime="2025-09-27">Sep 27, 2025</time></button>
+              <button class="btn ghost" type="button" data-question="What was the real-property affidavit valuation threshold?" data-as-of="2025-09-26">Real-property affidavit threshold <time datetime="2025-09-26">Sep 26, 2025</time></button>
+            </fieldset>
             <label for="question">Question</label>
             <textarea id="question" name="question" rows="3" maxlength="500" required></textarea>
             <div class="qa-controls">
@@ -41,7 +46,6 @@
                 <small id="date-hint">You can also include the date in your question.</small>
               </div>
               <div class="qa-actions">
-                <button class="btn ghost" id="use-sample" type="button">Use sample question</button>
                 <button class="btn primary" id="ask" type="submit">Ask</button>
               </div>
             </div>
@@ -58,6 +62,12 @@
             <h3>Official sources</h3>
             <ul id="citations"></ul>
           </div>
+        </div>
+      </section>
+      <section class="panel qa-result" aria-labelledby="discovery-heading">
+        <div class="panel-head"><h2 id="discovery-heading">Read-only case discovery</h2></div>
+        <div class="panel-body">
+          <p><strong>CourtListener unavailable.</strong> Secure server configuration is pending. Connection tests use synthetic fixtures.</p>
         </div>
       </section>
     </div>

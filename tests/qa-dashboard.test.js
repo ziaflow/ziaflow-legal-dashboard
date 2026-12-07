@@ -90,3 +90,22 @@ test('real-property endpoint returns only the applicable subsection and clarifie
   assert.match(reply.message, /personal property or real property/);
   assert.deepEqual(reply.evidence, []);
 });
+
+test('both published historical example controls resolve with their own dated citations', options, async t => {
+  const { base, submit } = await openDashboard(t);
+  const html = await (await fetch(`${base}/qa`)).text();
+  const examples = [...html.matchAll(/data-question="([^"]+)" data-as-of="([^"]+)"/g)];
+  assert.equal(examples.length, 2);
+  const expected = [
+    ['2025-09-27', '$200,000', ['A.R.S. § 14-3971(B)(2)(a)', 'A.R.S. § 14-3971(B)(2)(b)']],
+    ['2025-09-26', '$300,000', ['A.R.S. § 14-3971(E)(1)(a)']],
+  ];
+  for (const [i, [, question, as_of]] of examples.entries()) {
+    const [date, amount, citations] = expected[i];
+    const reply = await (await submit({ question, as_of })).json();
+    assert.equal(reply.status, 'answered');
+    assert.equal(reply.as_of, date);
+    assert.ok(reply.message.includes(amount));
+    assert.deepEqual(reply.evidence.map(item => item.citation), citations);
+  }
+});

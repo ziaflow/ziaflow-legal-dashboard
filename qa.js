@@ -61,12 +61,14 @@ function resetResult() {
 }
 
 form.addEventListener('input', resetResult);
-document.querySelector('#use-sample').addEventListener('click', () => {
-  question.value = "What was Arizona's personal property threshold?";
-  asOf.value = '2025-09-27';
-  resetResult();
-  question.focus();
-});
+for (const example of form.querySelectorAll('button[data-question][data-as-of]')) {
+  example.addEventListener('click', () => {
+    question.value = example.dataset.question;
+    asOf.value = example.dataset.asOf;
+    resetResult();
+    question.focus();
+  });
+}
 
 form.addEventListener('submit', async event => {
   event.preventDefault();

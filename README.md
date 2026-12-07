@@ -164,7 +164,7 @@ question history. Use synthetic inputs. No live MCP is configured.
 
 | Synthetic check | Steps and expected result |
 | --- | --- |
-| Keyboard and citations | Tab to **Use sample question**, press Enter, then tab from Question through the date and sample controls to **Ask**. Press Enter. The result reports $200,000 with two Chapter 24 links and an effective-date link. |
+| Keyboard and citations | Tab to the September 27 **Personal-property threshold** example and press Enter. Tab from Question through the date to **Ask** and press Enter. The result reports $200,000 with two Chapter 24 links. Select the September 26 **Real-property affidavit threshold** example. The first answer clears, and submitting returns $300,000 with the subsection (E)(1)(a) citation. |
 | Historical parity | Change the date to September 25, 2025 and submit again. The result reports $75,000. September 26 reports $200,000. Compare to the CLI with `--as-of`. |
 | Clarification | Reload, enter the sample question without a date and submit. The result asks for an as-of date and shows no citations. |
 | Unsupported and unverified | Ask “Calculate my case deadline” or “What does Maricopa Civil Rule 7.1 require on 2025-09-27?” The result abstains and shows no citations or previous answer. |
