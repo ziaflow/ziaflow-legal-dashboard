@@ -143,3 +143,23 @@ run to abstain. The adapter corroborates existing verified passages
 and cannot add new authority. Tests use a synthetic loopback MCP server.
 Live research, authentication, and independently verified court rule
 coverage remain integration work.
+
+### Local dashboard and synthetic QA packet
+
+From the Q&A branch, activate the Python environment above and run
+`QA_PYTHON=python npm start`. Open `http://127.0.0.1:4180/qa`, or follow
+**Arizona Q&A** from the practice overview. The Node server stays on
+loopback, sends questions to the offline Python resolver, and keeps no
+question history. Use synthetic inputs. No live MCP is configured.
+
+| Synthetic check | Steps and expected result |
+| --- | --- |
+| Keyboard and citations | Tab to **Use sample question**, press Enter, then tab from Question through the date and sample controls to **Ask**. Press Enter. The result reports $200,000 with two Chapter 24 links and an effective-date link. |
+| Historical parity | Change the date to September 25, 2025 and submit again. The result reports $75,000. September 26 reports $200,000. Compare to the CLI with `--as-of`. |
+| Clarification | Reload, enter the sample question without a date and submit. The result asks for an as-of date and shows no citations. |
+| Unsupported and unverified | Ask “Calculate my case deadline” or “What does Maricopa Civil Rule 7.1 require on 2025-09-27?” The result abstains and shows no citations or previous answer. |
+| Local outage | Run `PORT=4181 QA_PYTHON=/nonexistent/ziaflow-python npm start` and submit the sample at `http://127.0.0.1:4181/qa`. The result shows “Authority unavailable” and no citations. Stop the fixture server afterward. |
+
+Run `QA_PYTHON=python npm test` from the activated environment to repeat the
+localhost endpoint checks, including CLI parity, abstention, and outage.
+Run the Python suite above to check the authority resolver independently.
