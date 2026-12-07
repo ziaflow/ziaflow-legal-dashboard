@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Arizona Q&amp;A | ZiaFlow Legal</title>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/qa.js"></script>
+</head>
+<body>
+<div class="app qa-app">
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ZL</span>
+      <span class="brand-text">ZiaFlow Legal<small>RESEARCH</small></span>
+    </div>
+    <nav class="nav">
+      <a class="nav-item nav-link" href="/">Practice overview</a>
+      <a class="nav-item nav-link is-active" href="/qa" aria-current="page">Arizona Q&amp;A</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="topbar qa-topbar">
+      <span class="topbar-left">Research <span class="slash" aria-hidden="true">/</span> Arizona Q&amp;A</span>
+      <span class="qa-local">Local demo</span>
+    </header>
+    <div class="content qa-content">
+      <h1>Arizona legal Q&amp;A</h1>
+      <p class="qa-intro">The offline archive covers Arizona small-estate personal- and real-property thresholds for September 25–27, 2025. Use synthetic questions only. Eligibility determinations, filing deadlines, and unverified court rules are outside scope.</p>
+      <section class="panel" aria-labelledby="question-heading">
+        <div class="panel-head"><h2 id="question-heading">Ask a question</h2></div>
+        <div class="panel-body">
+          <form id="qa-form">
+            <fieldset class="qa-examples">
+              <legend>Historical examples</legend>
+              <button class="btn ghost" type="button" data-question="What was the personal-property threshold?" data-as-of="2025-09-27">Personal-property threshold <time datetime="2025-09-27">Sep 27, 2025</time></button>
+              <button class="btn ghost" type="button" data-question="What was the real-property affidavit valuation threshold?" data-as-of="2025-09-26">Real-property affidavit threshold <time datetime="2025-09-26">Sep 26, 2025</time></button>
+            </fieldset>
+            <label for="question">Question</label>
+            <textarea id="question" name="question" rows="3" maxlength="500" required></textarea>
+            <div class="qa-controls">
+              <div class="qa-date">
+                <label for="as-of">As-of date</label>
+                <input id="as-of" name="as-of" type="date" aria-describedby="date-hint">
+                <small id="date-hint">You can also include the date in your question.</small>
+              </div>
+              <div class="qa-actions">
+                <button class="btn primary" id="ask" type="submit">Ask</button>
+              </div>
+            </div>
+          </form>
+          <noscript>Enable JavaScript to submit a question to the local resolver.</noscript>
+        </div>
+      </section>
+      <section class="panel qa-result" aria-labelledby="result-heading">
+        <div class="panel-head"><h2 id="result-heading">Result</h2></div>
+        <div class="panel-body" id="result">
+          <p id="result-status" class="qa-state" role="status" aria-live="polite" aria-atomic="true">Submit a question to check the local archive.</p>
+          <div id="result-evidence" hidden>
+            <p id="operative-date"></p>
+            <h3>Official sources</h3>
+            <ul id="citations"></ul>
+          </div>
+        </div>
+      </section>
+      <section class="panel qa-result" aria-labelledby="discovery-heading">
+        <div class="panel-head"><h2 id="discovery-heading">Read-only case discovery</h2></div>
+        <div class="panel-body">
+          <p><strong>CourtListener unavailable.</strong> Secure server configuration is pending. Connection tests use synthetic fixtures.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

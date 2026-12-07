@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    { "src": "api/qa.py", "use": "@vercel/python", "config": { "includeFiles": ["legal_pilot/data/**"] } },
+    { "src": "public/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/", "dest": "/public/index.html" },
+    { "src": "/qa/?", "dest": "/public/index.html" },
+    { "src": "/qa\\.js", "dest": "/public/qa.js" },
+    { "src": "/styles\\.css", "dest": "/public/styles.css" },
+    { "src": "/api/qa", "dest": "/api/qa.py" },
+    { "src": "/.*", "status": 404 }
+  ]
+}
