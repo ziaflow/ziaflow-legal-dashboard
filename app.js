@@ -129,7 +129,7 @@ function overviewView() {
   <section class="banner">
     <div class="banner-icon">⚖</div>
     <div class="banner-text">
-      <h1>Practice overview</h1>
+      <h1>Human powered. AI assisted technology</h1>
       <p>Fictional demo dashboard for ZiaFlow Legal. Counts are derived from synthetic records only. No live accounts, filings, or client data are connected.</p>
     </div>
   </section>
