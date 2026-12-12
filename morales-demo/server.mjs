@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
@@ -58,7 +59,7 @@ function send(res, status, body = '', headers = {}) {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'same-origin',
     'X-Robots-Tag': 'noindex, nofollow',
-    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
     ...headers,
   });
   res.end(body);
@@ -84,19 +85,78 @@ small{display:block}li{margin:.55rem 0}summary{cursor:pointer;font-weight:650}.w
 function page(title, content) {
   return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | ZiaFlow Legal Pilot</title><style>'+css+'</style><header><strong>ZiaFlow Legal Pilot</strong><p>Fictional matter · Prototype · Role controls are simulated</p></header><main>'+content+'</main></html>';
 }
+const matterCSS = `
+.matter{--ink:#141b22;--paper:#f4f2ee;--surface:#fcfbfa;--line:#d4d0ca;--bronze:#84532d;--muted:#43474c;background:var(--paper);color:var(--ink);font:16px/1.45 Georgia,serif}
+.matter .shell{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+.matter .rail{background:#142836;color:#d5dde3}.matter .brand{display:flex;align-items:center;gap:8px;padding:15px 16px;background:#001320;color:#fcfbfa;font-size:20px}.matter .brand b{margin-left:auto;color:#e0af78;font-size:12px;letter-spacing:.1em}
+.matter nav{padding:20px 8px}.matter nav a{display:block;padding:11px 8px;border-radius:4px;color:#e5edf4;text-decoration:none;min-height:44px}.matter nav a[aria-current]{background:#84532d;color:#fff}.matter nav small{padding:0 8px 7px;color:#b8c9d5;letter-spacing:.1em}
+.matter .crumb{background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:12px 24px;color:var(--ink)}
+.matter .crumb p,.matter p{margin:.35em 0 .65em;color:var(--muted)}.matter .crumb p{margin:0}
+.matter main{margin:0 auto;padding:20px 24px 40px;max-width:1280px}.matter h1{font-size:clamp(1.6rem,3vw,2rem);margin:.25rem 0}.matter h2{font:700 1.25rem/1.3 Georgia,serif}.matter h3{font-size:1rem;margin:.4rem 0}
+.matter .heading,.matter .leadrow,.matter .panelhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}.matter .heading{margin-bottom:20px}.matter .leadrow>div:first-child{flex:1 1 350px}.matter .controls{display:grid;justify-items:start;gap:8px}.matter .controls form{margin:0}.matter .role{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+.matter .eyebrow{color:#743e32;font-size:.78rem}.matter .badge{background:#f5e3de;color:#743e32;font-size:.84rem}.matter .badge.good{background:#e4eee1;color:#34533b}.matter .badge.demo{background:#faedcd;color:#664511}
+.matter .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:17px;margin:0;min-width:0}.matter .review{border:1px solid #c57664;padding:clamp(15px,2vw,24px);margin-bottom:24px}.matter .review.ready{border-color:#688c69}
+.matter .working{background:#f5f3f4;margin-top:16px;scroll-margin-top:12px}.matter .panelhead{border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:9px}.matter .workgrid,.matter .footgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.matter .footgrid{margin-top:24px}.matter .note{padding:9px;background:#f5e3de99;border-radius:4px;color:#743e32}
+.matter .action,.matter button{display:inline-flex;align-items:center;justify-content:center;gap:4px;text-align:left;min-height:44px;font:600 .9rem/1.2 system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;max-width:100%;white-space:normal}
+.matter .primary,.matter button:not(:disabled):hover{background:var(--bronze);border-color:var(--bronze);color:#fff}.matter button:disabled{background:#efedee;color:#53575c;cursor:default}.matter .quiet{font: .82rem/1.4 system-ui,sans-serif;color:var(--muted)}.matter .icon{display:inline-block;vertical-align:middle;flex:none}.matter .exhibits{list-style:none;padding:0;margin:0}.matter .exhibits li{border-bottom:1px solid var(--line);padding:.5rem 0;margin:0}.matter .exhibits li:last-child{border:0}
+@media(max-width:920px){.matter .shell{grid-template-columns:minmax(0,1fr)}.matter nav{display:flex;flex-wrap:wrap;gap:4px;padding:5px 8px}.matter nav small{display:none}.matter nav a{font-size:.9rem}.matter .crumb{padding:10px 16px}.matter main{padding:16px}}
+@media(max-width:590px){.matter .workgrid,.matter .footgrid{grid-template-columns:minmax(0,1fr)}.matter .controls{width:100%;justify-items:stretch}.matter .action{justify-content:flex-start}.matter .heading .role{width:100%}}
+`;
+const iconPaths = new Map([
+  ['brand', new URL('./assets/icon-brand.svg', import.meta.url)],
+  ['32', new URL('./assets/icon-32.svg', import.meta.url)],
+  ['33', new URL('./assets/icon-33.svg', import.meta.url)],
+  ['34', new URL('./assets/icon-34.svg', import.meta.url)],
+  ['35', new URL('./assets/icon-35.svg', import.meta.url)],
+  ['36', new URL('./assets/icon-36.svg', import.meta.url)],
+  ['37', new URL('./assets/icon-37.svg', import.meta.url)],
+]);
+const icon = id => '<img class="icon" alt="" src="'+target('icon-'+id, '/assets/icon-'+id+'.svg')+'">';
+const actionLink = (href, label, glyph, primary = false) =>
+  '<a class="action'+(primary?' primary':'')+'" href="'+href+'">'+(glyph?icon(glyph):'')+label+'</a>';
+
 function home(s) {
   const isApproved = approved(s);
   const attorney = s.role === 'attorney';
   const status = isApproved ? 'Ready for internal preview' : 'Internal preview blocked';
+  const heading = !s.prepared ? 'Redaction required: ER billing summary, page 2.'
+    : isApproved ? 'Approved for internal preview.' : 'Attorney review required for this draft.';
   const next = !s.prepared ? 'Blocked by EX-03, page 2. Prepare a redacted copy before attorney review.'
     : isApproved ? 'Approval is tied to this draft revision and these exact exhibit versions.'
     : 'The prepared copy is ready. An attorney must approve this draft revision before preview.';
-  return page('Morales Matter Detail', '<span class="eyebrow">Matter Detail</span><h1>Morales Matter</h1><p>Follow a draft statement to its evidence and see what must happen before internal review.</p>'+
-    '<section class="card"><h2>Simulated role: '+esc(attorney ? 'Attorney' : 'Paralegal')+'</h2><div class="actions">'+form('paralegal','Use paralegal view',!attorney)+form('attorney','Use attorney view',attorney)+'</div></section>'+
-    '<div class="grid"><div><section class="card"><h2>Draft revision '+s.rev+'</h2><blockquote>'+esc(drafts[(s.rev - 1) % drafts.length])+'</blockquote><p><a href="'+target('original','/evidence/EX-03/page/2')+'">Inspect EX-03, page 2</a> · Original restricted to the simulated attorney</p>'+form('edit','Simulate a draft edit')+'</section>'+
-    '<section class="card"><h2>Review and internal packet</h2><p class="badge">'+status+'</p><p>'+next+'</p><div class="actions">'+form('prepare','Prepare redacted copy',s.prepared)+form('approve','Approve exact version',!s.prepared||!attorney||isApproved)+(isApproved && attorney ? '<a href="'+target('preview','/preview')+'">Preview internal packet</a>' : '')+'</div></section></div>'+
-    '<aside><section class="card"><h2>Evidence &amp; Exhibits</h2><ul><li>EX-01 · Incident summary</li><li>EX-02 · Delivery receipt</li><li>EX-03 · Restricted original</li><li>EX-03-RED · '+(s.prepared?'Separate demo copy prepared':'Not prepared')+'</li></ul></section>'+
-    '<section class="card"><details><summary>Ask the Workbench</summary><p>Authority search not available.</p></details></section></aside></div>');
+  const originalLink = target('original','/evidence/EX-03/page/2');
+  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>Morales Matter Detail | ZiaFlow Legal Pilot</title><style>'+css+matterCSS+'</style><body class="matter">'+
+    '<div class="shell"><aside class="rail"><div class="brand">'+icon('brand')+'<strong>ZiaFlow</strong><b>Legal</b></div>'+
+    '<nav aria-label="Demo workspace"><small>WORKSPACE</small><a href="/" aria-current="page">Cases &amp; Matters</a>'+
+    '<a href="#linked-exhibits">Evidence &amp; Exhibits</a><a href="#review-queue">Human Review Queue</a></nav></aside>'+
+    '<div><header class="crumb"><strong>Cases &amp; Matters / Morales</strong><p class="quiet">Fictional matter · Prototype · Role controls are simulated</p></header>'+
+    '<main><div class="heading"><div><span class="badge demo">Synthetic demo</span> <span class="badge'+(isApproved?' good':'')+'">'+status+'</span>'+
+    '<h1>Morales v. Copper State Freight LLC</h1><p>Maricopa County Superior Court · Fictional matter</p></div>'+
+    '<section class="role" aria-label="Prototype role selection"><p class="quiet">Simulated role: '+(attorney?'Attorney':'Paralegal')+'</p>'+
+    '<div class="actions">'+form('paralegal','Use paralegal view',!attorney)+form('attorney','Use attorney view',attorney)+'</div></section></div>'+
+    '<section id="review-queue" class="card review'+(isApproved?' ready':'')+'" aria-labelledby="review-title"><div class="leadrow"><div>'+
+    '<div class="eyebrow">'+icon('32')+' '+(isApproved?'Review complete':'Next action · Gate blocker')+'</div>'+
+    '<h2 id="review-title">'+heading+'</h2><p>'+next+'</p></div><div class="controls">'+
+    actionLink('#redaction-review',isApproved?'Review prepared copy':'Review blocker','33',true)+
+    actionLink(originalLink,'Inspect EX-03, page 2','34')+
+    actionLink('#draft-review','Review draft and approval','35')+'</div></div>'+
+    '<section id="redaction-review" class="card working" tabindex="-1" aria-labelledby="redaction-title"><div class="panelhead"><div>'+
+    '<h2 id="redaction-title" class="eyebrow">Inline redaction review · Separate working copy</h2><p class="quiet">Prototype only. No real file modification, redaction, or external export.</p></div>'+
+    '<span class="badge'+(s.prepared?' good':' demo')+'">'+(s.prepared?'Separate demo copy prepared':'Redacted copy: Not yet prepared')+'</span></div>'+
+    '<div class="workgrid"><article class="card"><span class="eyebrow">Preserved original (read-only)</span><h3>EX-03 · ER billing summary</h3>'+
+    '<p class="quiet">Page 2 flagged · Original untouched</p><p class="note">Original access is restricted to the simulated attorney. The original never enters the packet preview.</p></article>'+
+    '<article class="card"><span class="eyebrow">Separate redacted copy</span><h3>EX-03-RED · Prepared billing summary</h3>'+
+    '<p class="quiet">Separate from preserved original EX-03</p><p>'+(s.prepared?'The prewritten demo copy is ready for review.':'Prepare the prewritten demo copy to move to attorney review.')+'</p></article></div>'+
+    '<p class="quiet">'+(attorney?'Attorney: review the exact draft and exhibit versions before approving.':'Paralegal: prepare the separate demo copy. Only the simulated attorney can approve.')+'</p>'+
+    '<div class="actions">'+form('prepare',icon('36')+' Prepare redacted copy',s.prepared)+form('approve',icon('37')+' Approve exact version',!s.prepared||!attorney||isApproved)+
+    (isApproved&&attorney?actionLink(target('preview','/preview'),'Preview internal packet',null,true):'')+'</div></section></section>'+
+    '<div class="footgrid"><section id="linked-exhibits" class="card"><h2>Linked exhibits</h2><ul class="exhibits"><li>EX-01 · Incident summary</li><li>EX-02 · Delivery receipt</li>'+
+    '<li><a href="'+originalLink+'">EX-03 · Restricted original, page 2</a></li><li>EX-03-RED · '+(s.prepared?'Separate demo copy prepared':'Not prepared')+'</li></ul></section>'+
+    '<section id="draft-review" class="card"><h2>Linked draft · Revision '+s.rev+'</h2><h3>Medical Specials &amp; Damages Summary</h3>'+
+    '<blockquote>'+esc(drafts[(s.rev-1)%drafts.length])+'</blockquote>'+form('edit','Simulate a draft edit')+'</section></div>'+
+    '<section class="footgrid"><details class="card"><summary>Ask the Workbench</summary><p>Authority search not available.</p></details></section>'+
+    '</main></div></div></body></html>';
 }
 
 function notice(title, message) {
@@ -113,6 +173,7 @@ function postIsSameOrigin(req) {
 }
 
 const views = new Map([
+  ...Array.from(iconPaths.keys(), id => ['icon-'+id, '/assets/icon-'+id+'.svg']),
   ['home', '/'], ['original', '/evidence/EX-03/page/2'], ['preview', '/preview'],
   ...['paralegal','attorney','edit','prepare','approve'].map(action => [action,'/actions/'+action]),
 ]);
@@ -125,6 +186,10 @@ export default function handler(req, res, routeHint) {
     : typeof view === 'string' ? views.get(view) ?? '/not-found'
     : url.pathname === '/api/router' || url.pathname === '/api/router.mjs' ? '/'
     : url.pathname;
+  const assetId = req.method === 'GET' ? /^\/assets\/icon-(brand|3[2-7])\.svg$/.exec(path)?.[1] : null;
+  if (assetId && iconPaths.has(assetId)) {
+    return send(res, 200, readFileSync(iconPaths.get(assetId)), { 'Content-Type': 'image/svg+xml' });
+  }
   let s = load(req);
   if (req.method === 'GET' && path === '/') {
     if (!s) { s = fresh(); save(res, s); }
