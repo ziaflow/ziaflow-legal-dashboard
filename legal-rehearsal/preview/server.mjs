@@ -10,22 +10,28 @@ import assetBundle from './assets.mjs';
 const cookieName = 'zf_morales_rehearsal';
 const remote = Boolean(process.env.VERCEL);
 const signingKey = process.env.MORALES_DEMO_SIGNING_KEY || (remote ? '' : randomBytes(32).toString('hex'));
+const original = Object.freeze({
+  id: 'EX-03', revision: 1, page: 2, title: 'Banner_ER_Billing_Summary.pdf',
+  text: 'ER assessment recorded. Patient SSN [synthetic placeholder] · DOB [synthetic placeholder].',
+});
 const roles = new Set(['paralegal', 'attorney']);
 const fixtures = Object.freeze({
-  'EX-01': Object.freeze({ revision: 1, title: 'AZ_DPS_Crash_Report_2025-1014.pdf', content: 'Synthetic crash report: the fictional incident is recorded on I-10 eastbound at MP 152.' }),
-  'EX-02': Object.freeze({ revision: 1, title: 'ELD_Telematics_Log_Unit408.csv', content: 'Synthetic ELD extract: Unit 408 appears in the fictional incident timeline.' }),
-  'EX-03-RED': Object.freeze({ revision: 1, title: 'Banner_ER_Billing_Summary_REDACTED_v1.pdf', content: 'Synthetic ER billing summary, page 2; the sample identifying fields are omitted from this prewritten separate copy.' }),
+  'EX-01': Object.freeze({ revision: 1, pinpoint: 'Page 3', title: 'AZ_DPS_Crash_Report_2025-1014.pdf', content: 'Synthetic crash report: the fictional incident is recorded on I-10 eastbound at MP 152.' }),
+  'EX-02': Object.freeze({ revision: 1, pinpoint: 'Row 44', title: 'ELD_Telematics_Log_Unit408.csv', content: 'Synthetic ELD extract: Unit 408 appears in the fictional incident timeline.' }),
+  'EX-03-RED': Object.freeze({ revision: 1, pinpoint: 'Page 2', title: 'Banner_ER_Billing_Summary_REDACTED_v1.pdf', content: 'ER assessment recorded. Identifiers omitted in this prewritten sample.' }),
 });
 const ids = Object.freeze(Object.keys(fixtures));
 const drafts = ['The crash report and Unit 408 telematics describe the fictional incident timeline, and the ER billing summary records an assessment.', 'Revised draft: the fictional ER billing summary records an assessment. The crash report and telematics are background exhibits.'];
+const draft = s => drafts[(s.rev - 1) % drafts.length];
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const signature = value => createHmac('sha256', signingKey).update(value).digest('base64url');
 const version = s => createHash('sha256').update(JSON.stringify({
   run: s.run,
   revision: s.rev,
-  draft: drafts[(s.rev - 1) % drafts.length],
-  exhibits: ids.map(id => [id, fixtures[id].revision, fixtures[id].content]),
-  original: ['EX-03', 1],
+  draft: draft(s),
+  prepared: s.prepared,
+  exhibits: fixtures,
+  original,
 })).digest('hex');
 const fresh = () => ({ run: randomBytes(16).toString('hex'), role: 'paralegal', rev: 1, prepared: false, approved: null, expires: Date.now() + 30 * 60_000 });
 const approved = s => s.prepared && s.approved === version(s);
@@ -77,16 +83,20 @@ const htmlPage = (title, body) => '<!doctype html><html lang="en"><meta charset=
 const legalHeading = 'Morales v. Copper State Freight LLC';
 function render(name,s) {
   const attorney=s.role==='attorney', cleared=approved(s);
-  const state=cleared?'Approved for internal preview':'Internal preview blocked';
-  const next=!s.prepared?'Blocked by EX-03, page 2. Prepare a redacted copy before attorney review.':cleared?'This draft revision and exhibit set are approved for internal preview.':'Separate copy prepared. Supervising attorney approval is required for this revision.';
+  const state=cleared?'Internal preview approved':'Internal preview blocked';
+  const next=!s.prepared?'Blocked by EX-03, page 2. Prepare EX-03-RED to omit the identifying fields.':cleared?'This draft revision and exhibit set are approved for internal preview.':'Separate copy prepared. The simulated attorney must approve this revision and exhibit set.';
   const flags={PARA:!attorney,ATTY:attorney,PREPARED:s.prepared,NOAPPROVE:!s.prepared||!attorney||cleared};
   const actionPath=(verb, queue)=>{const route=verb+(queue?'q':'');return target(route,'/actions/'+route)+(verb==='approve'?(remote?'&':'?')+'revision='+version(s):'');};
   const values={
     REV:s.rev, ROLE:attorney?'Simulated supervising attorney':'Simulated paralegal',
-    STATE:state, NEXT:next, TITLE:cleared?'Approved for internal preview':s.prepared?'Attorney review required':'Redaction required: ER billing summary, page 2.',
+    STATE:state, NEXT:next, SHORT:cleared?'Approved':'Blocked', DRAFT:draft(s),
+    REVIEW:s.prepared?'Review copy':'Review blocker',
+    MANIFEST:s.prepared?'EX-03-RED · v1 · Page 2':'EX-03-RED · Pending',
+    DERIVATIVE:s.prepared?'EX-03-RED v1 · Page 2 · '+fixtures['EX-03-RED'].content:'EX-03-RED is pending. The restricted original is excluded.',
+ TITLE:cleared?'Approved for internal preview':s.prepared?'Attorney review required':'Redaction required: ER billing summary, page 2.',
     COPY:s.prepared?'Separate copy prepared':'Not yet prepared',
     COPYNOTE:s.prepared?'The prewritten redacted demo copy is ready. The original has not been changed.':'Prepare the prewritten demo copy before requesting approval.',
-    ROLEDESCRIPTION:attorney?'Supervising attorney: inspect the original page and approve the exact draft and exhibit versions.':'Paralegal: prepare the separate demo copy. Attorney approval is required.',
+    ROLEDESCRIPTION:attorney?'Simulated supervising attorney · Check the draft and EX-01 v1, EX-02 v1 and EX-03-RED v1 before approval.':'Simulated paralegal · You can prepare the separate sample. Only the supervising attorney can approve.',
     ORIGINAL:target('original','/evidence/EX-03/page/2'),
   };
   const reset = '<form method="post" style="display:inline-block;margin-inline-start:.75rem" action="'+esc(target('reset','/actions/reset'))+'"><button type="submit" class="demo-small">Reset demo</button></form>';
@@ -94,7 +104,8 @@ function render(name,s) {
   out=out.replace(/@@([\w]+)@@/g,(_,key)=>{
     if(key==='PREVIEW')return (cleared&&attorney?link(target('preview','/preview'),'Open watermarked packet preview'):'')+reset;
     if(key.startsWith('ACTION_'))return esc(actionPath(key.slice(7), name==='queue'));
-    return esc(values[key]??'');
+    if (!Object.hasOwn(values,key)) throw new Error('Unknown template field '+key);
+    return esc(values[key]);
   });
   return out;
 }
@@ -117,7 +128,7 @@ const views = new Map([
 ]);
 
 export default function handler(req, res, routeHint) {
-  if (signingKey.length < 32) return send(res, 503, notice('Demo unavailable','The preview session key is not configured.'));
+  if (process.env.VERCEL_ENV === 'production' || signingKey.length < 32) return send(res, 503, notice('Demo unavailable','The preview session key is not configured.'));
   const url = new URL(req.url, 'http://localhost');
   const view = url.searchParams.get('view') ?? req.query?.view;
   const path = typeof routeHint === 'string' ? routeHint
@@ -136,16 +147,25 @@ export default function handler(req, res, routeHint) {
   }
   if (req.method === 'GET' && path === '/evidence/EX-03/page/2') {
     if (s?.role !== 'attorney') return send(res, 403, notice('Evidence access restricted','Use the simulated attorney role to inspect the original exhibit.'));
-    return send(res,200,htmlPage('EX-03 · Page 2','<p>'+legalHeading+'</p><h1>EX-03 · Page 2</h1><p><strong>Banner_ER_Billing_Summary.pdf</strong> · Synthetic original · Read only</p><p>The fictional billing page records an ER assessment. Sample identifying fields are represented by placeholders; no real values are present. The original is excluded from the internal preview.</p><p>'+link('/#redaction-review','Back to redaction review')+' · '+link('/evidence.html','Evidence & Exhibits')+'</p>'));
+    return send(res,200,htmlPage('EX-03 · Page 2',`
+      <p>${legalHeading} · Simulated attorney</p>
+      <h1>EX-03 · Page 2</h1>
+      <p><strong>${esc(original.title)}</strong> · v1 · Synthetic original · Read only</p>
+      <blockquote>${esc(original.text)}</blockquote>
+      <h2>Restricted original</h2>
+      <p>Identifying fields on page 2 block this original. It stays out of the preview.</p>
+      <p>${s.prepared?'EX-03-RED v1 is a separate prewritten sample.':'Prepare EX-03-RED as a separate sample, then request simulated attorney approval.'}</p>
+      <p>${link('/#redaction-review','Back to redaction review')} · ${link('/review.html#medical','Back to draft')} · ${link('/evidence.html','Evidence & Exhibits')}</p>
+      <details><summary>Ask the Workbench</summary><p>Questions are off in this rehearsal. No request has been sent.</p></details>`));
   }
   if (req.method === 'GET' && path === '/preview') {
     if (s?.role !== 'attorney') return send(res, 403, notice('Preview access restricted','Use the simulated attorney role to view an approved packet.'));
     if (!approved(s)) return send(res, 409, notice('Internal preview blocked','This exact draft and these exhibit versions must be approved.'));
     const content = ids.map(id => {
       const f = fixtures[id];
-      return '<li><strong>'+id+' · '+esc(f.title)+'</strong> (revision '+f.revision+')<p>'+esc(f.content)+'</p></li>';
+      return '<li><strong>'+id+' · '+esc(f.title)+'</strong> (revision '+f.revision+', '+esc(f.pinpoint)+')<p>'+esc(f.content)+'</p></li>';
     }).join('');
-    return send(res,200,htmlPage('Internal packet preview','<p class="demo-watermark">INTERNAL DEMO · NOT FOR FILING OR SENDING</p><p>'+legalHeading+'</p><h1>Medical Specials &amp; Damages Summary</h1><p>Draft revision '+s.rev+' · Simulated attorney approval</p><p>'+esc(drafts[(s.rev-1)%drafts.length])+'</p><h2>Approved exhibits</h2><ul>'+content+'</ul><p>'+link('/review.html','Back to Human Review Queue')+'</p>'));
+    return send(res,200,htmlPage('Internal packet preview','<p class="demo-watermark">INTERNAL DEMO · NOT FOR FILING OR SENDING</p><p>'+legalHeading+'</p><h1>Medical Specials &amp; Damages Summary</h1><p>Draft revision '+s.rev+' · Simulated attorney approval · Preview only</p><p>'+esc(draft(s))+'</p><h2>Approved exhibits</h2><ul>'+content+'</ul><p>'+link('/review.html','Back to Human Review Queue')+'</p>'));
   }
   if (req.method !== 'POST' || !path.startsWith('/actions/')) return send(res, 404, notice('Not found','That action or document is not part of the demo.'));
   if (!postIsSameOrigin(req) || !s) return send(res, 403, notice('Session unavailable','Open Matter Detail and start a new demo session.'));
@@ -169,4 +189,3 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const server = createServer(handler);
   server.listen(Number(process.env.PORT || 4181), '127.0.0.1', () => console.log('Morales demo: http://127.0.0.1:'+server.address().port));
 }
-

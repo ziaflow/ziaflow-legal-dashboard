@@ -7,7 +7,6 @@ test('same Morales synthetic review flow runs through the exported Figma screens
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  t.after(()=>new Promise(resolve=>server.close(resolve)));
  const base='http://127.0.0.1:'+server.address().port;
- const path=x=>new URL(x,base).pathname;
  const remote=!!process.env.VERCEL;
  const target=(v,p)=>remote?'/api/router?view='+v:p;
  let cookie='';
@@ -32,6 +31,9 @@ test('same Morales synthetic review flow runs through the exported Figma screens
  assert.equal((await call(target('approve','/actions/approve'),'POST')).status,403);
  assert.equal((await call(target('prepare','/actions/prepare'),'POST',{Origin:'https://external.invalid'})).status,403);
  assert.equal((await call(target('prepare','/actions/prepare'),'POST')).status,303);
+ assert.equal((await call(target('approveq','/actions/approveq'),'POST')).status,403);
+ assert.equal((await call(original)).status,403);
+ assert.equal((await call(preview)).status,403);
  assert.equal((await call(target('attorney','/actions/attorney'),'POST')).status,303);
  const source=await call(original);
  assert.equal(source.status,200);assert.match(await source.text(),/EX-03 · Page 2.*Banner_ER_Billing_Summary/s);
@@ -44,10 +46,19 @@ test('same Morales synthetic review flow runs through the exported Figma screens
    return match[1].replaceAll('&amp;','&');
  };
  const approval=await getApproval();
+ assert.equal((await call(approval.replace(/revision=[a-f0-9]+/,'revision=outdated'),'POST')).status,409);
+ for (const path of ['/server.mjs','/assets.mjs','/templates.mjs','/api/qa','/download','/file','/unknown']) {
+   assert.equal((await call(path)).status,404,path);
+ }
+ assert.equal((await call(target('paralegal','/actions/paralegal'),'POST')).status,303);
+ assert.equal((await call(approval,'POST')).status,403);
+ assert.equal((await call(target('attorney','/actions/attorney'),'POST')).status,303);
  assert.equal((await call(approval,'POST')).status,303);
  const r=await call(preview);
  assert.equal(r.status,200);
+ assert.equal(r.headers.get('cache-control'),'private, no-store');
  const packet=await r.text();
+ assert.doesNotMatch(packet,/synthetic placeholder|<script|download=/i);
  assert.match(packet,/INTERNAL DEMO · NOT FOR FILING OR SENDING/);
  assert.deepEqual([...packet.matchAll(/<li><strong>(EX-[^ ]+) ·/g)].map(x=>x[1]),['EX-01','EX-02','EX-03-RED']);
  assert.doesNotMatch(packet,/Banner_ER_Billing_Summary\.pdf|original exhibit/);

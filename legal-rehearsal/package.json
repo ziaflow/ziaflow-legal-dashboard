@@ -13,6 +13,11 @@
   "scripts": {
     "build": "esbuild src/build.jsx --bundle --platform=node --jsx=automatic --outfile=render.cjs && node render.cjs && tailwindcss -i src/input.css -o dist/design.css --minify && python make_connected.py",
     "test": "node --test test.mjs",
-    "start": "node preview/server.mjs"
+    "start": "node preview/server.mjs",
+    "test:browser": "node --test walkthrough.mjs",
+    "test:routes": "node routes-test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
   }
 }
