@@ -98,6 +98,16 @@ const review=reviewTools({open,button,notice,go,refresh:()=>render(false)});
 const production=document.body.hasAttribute('data-production');
 const hosted=document.body.hasAttribute('data-hosted-intake');
 const sampleMode=document.body.hasAttribute('data-sample-intake');
+const sampleSearch='Find in sample records';
+if(sampleMode){
+  for(const [id,text] of [[6160,'DEMO-01 · Fictional intake'],[6162,'Awaiting matter match'],[6174,'Intake'],[6177,'—'],[6179,'Open message and documents'],[6182,'Sample'],[6185,'Open sample']]){
+    caption(byId(id),text);
+  }
+  for(const {frame} of data.screens) {
+    const hint=walk(frame).find(n=>n.text===searchHint);
+    if(hint)caption(hint,sampleSearch);
+  }
+}
 const intakeGo=path=>go(sampleMode?path+'?sample=1':path);
 const intake=hosted||document.body.hasAttribute('data-local-intake')
   ? (await import(hosted?'/pilot-intake/client.js':'/local-intake/client.js')).intakeTools({
@@ -107,7 +117,10 @@ const intake=hosted||document.body.hasAttribute('data-local-intake')
   : null;
 function fixturePath(f){return f===fixtures[0]?'/matter':'/matter?case='+f.id}
 function link(text,path){
-  const a=make('a',text);a.href=path;
+  const a=make('a',text);
+  const href=new URL(path,location.origin);
+  if(sampleMode)href.searchParams.set('sample','1');
+  a.href=href.pathname+href.search;
   a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(path)};
   return a;
 }
@@ -137,6 +150,7 @@ const extraLinks=new Map(Object.entries({
   6160:'/matter',6745:'/evidence',6779:'/queue',6804:'/cases',7191:'/matter',7193:'/evidence',8375:'/queue'
 }).map(([k,v])=>['5:'+k,v]));
 function destination(n){
+  if(sampleMode&&['5:6160','5:6184'].includes(n.id))return '/intake';
   if(n.menuPath)return n.menuPath;
   if(n.to)return byFrame.get(n.to).path;
   if(extraLinks.has(n.id))return extraLinks.get(n.id);
@@ -201,6 +215,7 @@ function action(n){
   if(id===7088||id===7083)return ()=>notice('Pending · I-10 Liability & Fault Chronology');
   if(intake&&[4793,7118].includes(id))return ()=>intake.show(id===7118);
   if(id===7118)return ()=>unavailable('Conflict & Intake Triage Memo');
+  if(n.name==='Input'&&sampleMode&&name.startsWith(sampleSearch))return ()=>intake.searchSample();
   if(name.startsWith(searchHint)&&n.name==='Input')return findScreen;
   if(data.missing.includes(name)&&n.name==='Link')return ()=>unavailable(name);
   if(n.name.startsWith('Button')&&!n.name.includes(':shadow'))return ()=>unavailable(name==='3'?'Notifications':name||'Action unavailable');
@@ -261,7 +276,7 @@ function layer(n,interactive=true){
   if(n.menuPath===current.path)el.setAttribute('aria-current','page');
   if(n.demoMenu){
     el.setAttribute('aria-label','Demo navigation');
-    const note=make('p','Fictional data only. Actions are simulated. Intake, research and external services are disconnected.');
+    const note=make('p',sampleMode?'Fictional demo only. No sending, filing, or live services.':'Fictional data only. Actions are simulated. Intake, research and external services are disconnected.');
     note.className='demo-note';el.append(note);
   }
   if(path||click)el.setAttribute('aria-label',label(n)||n.name);
@@ -300,8 +315,15 @@ function compact(screen){
   for(const s of menuScreens)nav.append(link(menuName(s),s.path));
   box.append(menu,make('p','Fictional data · Simulated actions · No live services'),make('h1',selected?.title||screen.name));
   if(selected){box.append(summary(selected));return box}
+  if(sampleMode)nav.append(button(sampleSearch,()=>intake.searchSample()));
   if(screen.key==='cases'){
     for(const f of fixtures){
+      if(sampleMode&&f===fixtures[0]){
+        const row=make('article');
+        row.append(make('strong','DEMO-01 · Fictional intake'),make('p','Awaiting matter match'),link('Open sample','/intake'));
+        box.append(row);
+        continue;
+      }
       const row=make('article');row.append(make('strong',f.title),make('p',f.docket),make('p',f.date+' · '+f.action),link('Open matter',fixturePath(f)));box.append(row);
     }
     return box;
@@ -370,7 +392,7 @@ async function render(reset=true){
   selected=current.key==='matter'&&id?fixtures.slice(1).find(f=>String(f.id)===id):null;
   document.title=current.name+' · ZiaFlow Legal';
   if(reset)filters={};
-  const strip=intake&&['cases','intake','evidence','queue'].includes(current.key)?await intake.bar(current.key):null;
+  const strip=!sampleMode&&intake&&['cases','intake','evidence','queue'].includes(current.key)?await intake.bar(current.key):null;
   if(renderSerial!==renderId)return;
   app.replaceChildren(mobile.matches?compact(current):desktop(current));
   if(strip)app.prepend(strip);

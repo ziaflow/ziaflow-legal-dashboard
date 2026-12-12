@@ -27,7 +27,9 @@ test('preview sample opens the case, source and unsent draft without login or pr
     });
     const click=label=>page.getByRole('button',{name:label,exact:true}).click();
     await page.goto(base+'/cases?sample=1');
-    await click('Find in sample records');
+    assert.equal(await page.locator('.intake-strip').count(),0);
+    if(width<760)await page.locator('.compact summary').click();
+    await page.getByRole('button',{name:/^Find in sample records/}).first().click();
     const search=page.getByRole('searchbox',{name:'Search the inquiry and attachments'});
     await search.fill('mysterious nonexistent phrase');
     assert.match(await page.getByRole('dialog').getByRole('status').innerText(),/No matching records/);
@@ -38,13 +40,13 @@ test('preview sample opens the case, source and unsent draft without login or pr
     await click('Back to search');
     assert.equal(await search.inputValue(),'milepost');
     await click('Close');
-    await click('Open DEMO-01 intake');
-    await click('Open message');
+    await page.getByRole('link',{name:'Open sample',exact:true}).click();
+    await page.getByRole('button',{name:/^Open inquiry/}).first().click();
     await click('Crash report · p. 1');
     assert.match(await page.getByRole('dialog').innerText(),/FICTIONAL CRASH REPORT/);
     await click('Back to inquiry');
     await click('View in Human Review Queue');
-    await click('Review follow-up');
+    await page.getByRole('button',{name:/DEMO-01 · Intake follow-up/}).first().click();
     assert.match(await page.getByRole('dialog').innerText(),/Follow-up · Unsent/);
     assert.match(await page.getByRole('dialog').innerText(),/prewritten/i);
     assert.equal(await page.getByRole('button',{name:'Sign in as reviewer'}).count(),0);

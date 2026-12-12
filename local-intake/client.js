@@ -8,7 +8,7 @@ style.href = root+'intake.css';
 document.head.append(style);
 
 export function intakeTools({open, button, go, make, panel, notice, refresh, rename}) {
-  let active = false, sourceQuery = '';
+  let active = Boolean(fixture), sourceQuery = '';
   const sampleSources = fixture?.sources.map(({id,title,fact})=>({id,title,fact}));
   const sampleReview = fixture ? {
     item:'sample-review', summary:sampleSources, draft:fixture.draft, status:'unsent'
@@ -17,6 +17,10 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
   rename(7125, 'DEMO-01 · Intake follow-up');
   rename(7123, hosted?'Unsent only':'Local only');
   rename(7130, 'Review only');
+  if (sampleMode) {
+    rename(7121, 'Unsent');
+    rename(7132, '3 sample sources');
+  }
 
   async function request(path, data) {
     if(fixture){
@@ -257,5 +261,5 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
     return strip;
   }
 
-  return {bar,show};
+  return {bar,show,searchSample};
 }
