@@ -279,8 +279,10 @@ function layer(n,interactive=true){
   if(n.menuPath===current.path)el.setAttribute('aria-current','page');
   if(n.demoMenu){
     el.setAttribute('aria-label','Demo navigation');
-    const note=make('p',sampleMode?'Fictional demo only. No sending, filing, or live services.':'Fictional data only. Actions are simulated. Intake, research and external services are disconnected.');
-    note.className='demo-note';el.append(note);
+    if(!sampleMode){
+      const note=make('p','Fictional data only. Actions are simulated. Intake, research and external services are disconnected.');
+      note.className='demo-note';el.append(note);
+    }
   }
   if(path||click)el.setAttribute('aria-label',label(n)||n.name);
   if(click&&(policies.includes(id)||tasks.includes(id))){
