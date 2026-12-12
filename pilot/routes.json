@@ -1,0 +1,3591 @@
+{
+  "scope": "Signed-in Design export, Page 1. Each appPath is an implementation choice. Authoritative navigation is by Figma node. PR #5 paths belong to the isolated rehearsal.",
+  "source": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=0-1",
+  "prototype": {
+    "start": "5:1333",
+    "status": "verified from local design export",
+    "count": 246,
+    "edges": [
+      {
+        "from": "5:1333",
+        "source": "5:1366",
+        "label": "Overview",
+        "interaction": "7:20",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1371",
+        "label": "Client Intake",
+        "interaction": "7:21",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1376",
+        "label": "Cases & Matters",
+        "interaction": "7:22",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1381",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:23",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1386",
+        "label": "Calendar",
+        "interaction": "7:24",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1400",
+        "label": "Files & Documents",
+        "interaction": "7:25",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1405",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:26",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1410",
+        "label": "Research & Authorities",
+        "interaction": "7:27",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1425",
+        "label": "Submissions & Filings",
+        "interaction": "7:28",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1468",
+        "label": "Human Review Queue",
+        "interaction": "7:29",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1473",
+        "label": "Workflow Activity",
+        "interaction": "7:30",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1478",
+        "label": "Audit History",
+        "interaction": "7:31",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1492",
+        "label": "Settings",
+        "interaction": "7:32",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1497",
+        "label": "Integrations",
+        "interaction": "7:33",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1556",
+        "label": "All deadlines",
+        "interaction": "7:2",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1577",
+        "label": "1. Cases & Matters",
+        "interaction": "7:3",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1582",
+        "label": "2. Evidence & Exhibits",
+        "interaction": "7:4",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1587",
+        "label": "3. Human Review Queue",
+        "interaction": "7:5",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1648",
+        "label": "Go to Practice Overview",
+        "interaction": "7:6",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1664",
+        "label": "Practice Overview",
+        "interaction": "7:8",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1669",
+        "label": "Client Intake",
+        "interaction": "7:9",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1674",
+        "label": "Cases & Matters",
+        "interaction": "7:10",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1679",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:11",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1684",
+        "label": "Calendar",
+        "interaction": "7:12",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1699",
+        "label": "Files & Documents",
+        "interaction": "7:13",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1704",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:14",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1709",
+        "label": "Research & Authorities",
+        "interaction": "7:15",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1724",
+        "label": "Submissions & Filings",
+        "interaction": "7:16",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1769",
+        "label": "Human Review Queue",
+        "interaction": "7:17",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1774",
+        "label": "Workflow Activity",
+        "interaction": "7:18",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:1333",
+        "source": "5:1779",
+        "label": "Audit History",
+        "interaction": "7:19",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5244",
+        "label": "Home",
+        "interaction": "7:34",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5263",
+        "label": "Client Intake",
+        "interaction": "7:35",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5268",
+        "label": "Cases & Matters",
+        "interaction": "7:36",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5273",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:37",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5278",
+        "label": "Calendar",
+        "interaction": "7:38",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5292",
+        "label": "Files & Documents",
+        "interaction": "7:39",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5297",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:40",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5302",
+        "label": "Research & Authorities",
+        "interaction": "7:41",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5317",
+        "label": "Submissions & Filings",
+        "interaction": "7:42",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5360",
+        "label": "Human Review Queue",
+        "interaction": "7:43",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5365",
+        "label": "Workflow Activity",
+        "interaction": "7:44",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5370",
+        "label": "Audit History",
+        "interaction": "7:45",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5384",
+        "label": "Settings",
+        "interaction": "7:46",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:5235",
+        "source": "5:5389",
+        "label": "Integrations",
+        "interaction": "7:47",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4596",
+        "label": "Home",
+        "interaction": "7:48",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4610",
+        "label": "Overview",
+        "interaction": "7:49",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4620",
+        "label": "Cases & Matters",
+        "interaction": "7:50",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4625",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:51",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4630",
+        "label": "Calendar",
+        "interaction": "7:52",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4644",
+        "label": "Files & Documents",
+        "interaction": "7:53",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4649",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:54",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4654",
+        "label": "Research & Authorities",
+        "interaction": "7:55",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4669",
+        "label": "Submissions & Filings",
+        "interaction": "7:56",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4712",
+        "label": "Human Review Queue",
+        "interaction": "7:57",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4717",
+        "label": "Workflow Activity",
+        "interaction": "7:58",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4722",
+        "label": "Audit History",
+        "interaction": "7:59",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4736",
+        "label": "Settings",
+        "interaction": "7:60",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:4587",
+        "source": "5:4741",
+        "label": "Integrations",
+        "interaction": "7:61",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5861",
+        "label": "Home",
+        "interaction": "7:62",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5875",
+        "label": "Overview",
+        "interaction": "7:63",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5880",
+        "label": "Client Intake",
+        "interaction": "7:64",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5890",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:65",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5895",
+        "label": "Calendar",
+        "interaction": "7:66",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5909",
+        "label": "Files & Documents",
+        "interaction": "7:67",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5914",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:68",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5919",
+        "label": "Research & Authorities",
+        "interaction": "7:69",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5934",
+        "label": "Submissions & Filings",
+        "interaction": "7:70",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5977",
+        "label": "Human Review Queue",
+        "interaction": "7:71",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5982",
+        "label": "Workflow Activity",
+        "interaction": "7:72",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:5987",
+        "label": "Audit History",
+        "interaction": "7:73",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:6001",
+        "label": "Settings",
+        "interaction": "7:74",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:6006",
+        "label": "Integrations",
+        "interaction": "7:75",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:5849",
+        "source": "5:6184",
+        "label": "Open matter",
+        "interaction": "7:7",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6384"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6396",
+        "label": "Home",
+        "interaction": "7:76",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6410",
+        "label": "Overview",
+        "interaction": "7:77",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6415",
+        "label": "Client Intake",
+        "interaction": "7:78",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6420",
+        "label": "Cases & Matters",
+        "interaction": "7:79",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6425",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:80",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6430",
+        "label": "Calendar",
+        "interaction": "7:81",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6444",
+        "label": "Files & Documents",
+        "interaction": "7:82",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6449",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:83",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6454",
+        "label": "Research & Authorities",
+        "interaction": "7:84",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6469",
+        "label": "Submissions & Filings",
+        "interaction": "7:85",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6512",
+        "label": "Human Review Queue",
+        "interaction": "7:86",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6517",
+        "label": "Workflow Activity",
+        "interaction": "7:87",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6522",
+        "label": "Audit History",
+        "interaction": "7:88",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6536",
+        "label": "Settings",
+        "interaction": "7:89",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6541",
+        "label": "Integrations",
+        "interaction": "7:90",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6565",
+        "label": "All matters",
+        "interaction": "7:245",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6606",
+        "label": "Inspect page 2 in Evidence & Exhibits",
+        "interaction": "7:246",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:6384",
+        "source": "5:6611",
+        "label": "Human Review Queue",
+        "interaction": "7:247",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8137",
+        "label": "Home",
+        "interaction": "7:91",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8151",
+        "label": "Overview",
+        "interaction": "7:92",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8156",
+        "label": "Client Intake",
+        "interaction": "7:93",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8161",
+        "label": "Cases & Matters",
+        "interaction": "7:94",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8166",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:95",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8171",
+        "label": "Calendar",
+        "interaction": "7:96",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8185",
+        "label": "Files & Documents",
+        "interaction": "7:97",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8195",
+        "label": "Research & Authorities",
+        "interaction": "7:98",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8210",
+        "label": "Submissions & Filings",
+        "interaction": "7:99",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8253",
+        "label": "Human Review Queue",
+        "interaction": "7:100",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8258",
+        "label": "Workflow Activity",
+        "interaction": "7:101",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8263",
+        "label": "Audit History",
+        "interaction": "7:102",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8277",
+        "label": "Settings",
+        "interaction": "7:103",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:8118",
+        "source": "5:8282",
+        "label": "Integrations",
+        "interaction": "7:104",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6846",
+        "label": "Home",
+        "interaction": "7:105",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6860",
+        "label": "Overview",
+        "interaction": "7:106",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6865",
+        "label": "Client Intake",
+        "interaction": "7:107",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6870",
+        "label": "Cases & Matters",
+        "interaction": "7:108",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6875",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:109",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6880",
+        "label": "Calendar",
+        "interaction": "7:110",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6894",
+        "label": "Files & Documents",
+        "interaction": "7:111",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6899",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:112",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6904",
+        "label": "Research & Authorities",
+        "interaction": "7:113",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6919",
+        "label": "Submissions & Filings",
+        "interaction": "7:114",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6967",
+        "label": "Workflow Activity",
+        "interaction": "7:115",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6972",
+        "label": "Audit History",
+        "interaction": "7:116",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6986",
+        "label": "Settings",
+        "interaction": "7:117",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:6834",
+        "source": "5:6991",
+        "label": "Integrations",
+        "interaction": "7:118",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:9",
+        "source": "5:28",
+        "label": "Home",
+        "interaction": "7:119",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:9",
+        "source": "5:42",
+        "label": "Overview",
+        "interaction": "7:120",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:9",
+        "source": "5:47",
+        "label": "Client Intake",
+        "interaction": "7:121",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:9",
+        "source": "5:52",
+        "label": "Cases & Matters",
+        "interaction": "7:122",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:9",
+        "source": "5:57",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:123",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:9",
+        "source": "5:62",
+        "label": "Calendar",
+        "interaction": "7:124",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:9",
+        "source": "5:76",
+        "label": "Files & Documents",
+        "interaction": "7:125",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:9",
+        "source": "5:81",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:126",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:9",
+        "source": "5:86",
+        "label": "Research & Authorities",
+        "interaction": "7:127",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:9",
+        "source": "5:101",
+        "label": "Submissions & Filings",
+        "interaction": "7:128",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:9",
+        "source": "5:144",
+        "label": "Human Review Queue",
+        "interaction": "7:129",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:9",
+        "source": "5:154",
+        "label": "Audit History",
+        "interaction": "7:130",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:9",
+        "source": "5:168",
+        "label": "Settings",
+        "interaction": "7:131",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:9",
+        "source": "5:173",
+        "label": "Integrations",
+        "interaction": "7:132",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:440",
+        "source": "5:459",
+        "label": "Home",
+        "interaction": "7:133",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:440",
+        "source": "5:473",
+        "label": "Overview",
+        "interaction": "7:134",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:440",
+        "source": "5:478",
+        "label": "Client Intake",
+        "interaction": "7:135",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:440",
+        "source": "5:483",
+        "label": "Cases & Matters",
+        "interaction": "7:136",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:440",
+        "source": "5:488",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:137",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:440",
+        "source": "5:493",
+        "label": "Calendar",
+        "interaction": "7:138",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:440",
+        "source": "5:507",
+        "label": "Files & Documents",
+        "interaction": "7:139",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:440",
+        "source": "5:512",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:140",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:440",
+        "source": "5:517",
+        "label": "Research & Authorities",
+        "interaction": "7:141",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:440",
+        "source": "5:532",
+        "label": "Submissions & Filings",
+        "interaction": "7:142",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:440",
+        "source": "5:575",
+        "label": "Human Review Queue",
+        "interaction": "7:143",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:440",
+        "source": "5:580",
+        "label": "Workflow Activity",
+        "interaction": "7:144",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:440",
+        "source": "5:599",
+        "label": "Settings",
+        "interaction": "7:145",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:440",
+        "source": "5:604",
+        "label": "Integrations",
+        "interaction": "7:146",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7277",
+        "label": "Home",
+        "interaction": "7:147",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7291",
+        "label": "Overview",
+        "interaction": "7:148",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7296",
+        "label": "Client Intake",
+        "interaction": "7:149",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7301",
+        "label": "Cases & Matters",
+        "interaction": "7:150",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7311",
+        "label": "Calendar",
+        "interaction": "7:151",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7325",
+        "label": "Files & Documents",
+        "interaction": "7:152",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7330",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:153",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7335",
+        "label": "Research & Authorities",
+        "interaction": "7:154",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7350",
+        "label": "Submissions & Filings",
+        "interaction": "7:155",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7393",
+        "label": "Human Review Queue",
+        "interaction": "7:156",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7398",
+        "label": "Workflow Activity",
+        "interaction": "7:157",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7403",
+        "label": "Audit History",
+        "interaction": "7:158",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7417",
+        "label": "Settings",
+        "interaction": "7:159",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:7265",
+        "source": "5:7422",
+        "label": "Integrations",
+        "interaction": "7:160",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7741",
+        "label": "Home",
+        "interaction": "7:161",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7755",
+        "label": "Overview",
+        "interaction": "7:162",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7760",
+        "label": "Client Intake",
+        "interaction": "7:163",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7765",
+        "label": "Cases & Matters",
+        "interaction": "7:164",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7770",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:165",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7789",
+        "label": "Files & Documents",
+        "interaction": "7:166",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7794",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:167",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7799",
+        "label": "Research & Authorities",
+        "interaction": "7:168",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7814",
+        "label": "Submissions & Filings",
+        "interaction": "7:169",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7857",
+        "label": "Human Review Queue",
+        "interaction": "7:170",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7862",
+        "label": "Workflow Activity",
+        "interaction": "7:171",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7867",
+        "label": "Audit History",
+        "interaction": "7:172",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7881",
+        "label": "Settings",
+        "interaction": "7:173",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:7729",
+        "source": "5:7886",
+        "label": "Integrations",
+        "interaction": "7:174",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8507",
+        "label": "Home",
+        "interaction": "7:175",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8521",
+        "label": "Overview",
+        "interaction": "7:176",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8526",
+        "label": "Client Intake",
+        "interaction": "7:177",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8531",
+        "label": "Cases & Matters",
+        "interaction": "7:178",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8536",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:179",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8541",
+        "label": "Calendar",
+        "interaction": "7:180",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8555",
+        "label": "Files & Documents",
+        "interaction": "7:181",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8560",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:182",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8565",
+        "label": "Research & Authorities",
+        "interaction": "7:183",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8623",
+        "label": "Human Review Queue",
+        "interaction": "7:184",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8628",
+        "label": "Workflow Activity",
+        "interaction": "7:185",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8633",
+        "label": "Audit History",
+        "interaction": "7:186",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8647",
+        "label": "Settings",
+        "interaction": "7:187",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:8488",
+        "source": "5:8652",
+        "label": "Integrations",
+        "interaction": "7:188",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:8929",
+        "label": "Home",
+        "interaction": "7:189",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:8943",
+        "label": "Overview",
+        "interaction": "7:190",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:8948",
+        "label": "Client Intake",
+        "interaction": "7:191",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:8953",
+        "label": "Cases & Matters",
+        "interaction": "7:192",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:8958",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:193",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:8963",
+        "label": "Calendar",
+        "interaction": "7:194",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:8982",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:195",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:8987",
+        "label": "Research & Authorities",
+        "interaction": "7:196",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:9002",
+        "label": "Submissions & Filings",
+        "interaction": "7:197",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:9045",
+        "label": "Human Review Queue",
+        "interaction": "7:198",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:9050",
+        "label": "Workflow Activity",
+        "interaction": "7:199",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:9055",
+        "label": "Audit History",
+        "interaction": "7:200",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:9069",
+        "label": "Settings",
+        "interaction": "7:201",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:8910",
+        "source": "5:9074",
+        "label": "Integrations",
+        "interaction": "7:202",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9407",
+        "label": "Home",
+        "interaction": "7:203",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9421",
+        "label": "Overview",
+        "interaction": "7:204",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9426",
+        "label": "Client Intake",
+        "interaction": "7:205",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9431",
+        "label": "Cases & Matters",
+        "interaction": "7:206",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9436",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:207",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9441",
+        "label": "Calendar",
+        "interaction": "7:208",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9455",
+        "label": "Files & Documents",
+        "interaction": "7:209",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9460",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:210",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9480",
+        "label": "Submissions & Filings",
+        "interaction": "7:211",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9523",
+        "label": "Human Review Queue",
+        "interaction": "7:212",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9528",
+        "label": "Workflow Activity",
+        "interaction": "7:213",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9533",
+        "label": "Audit History",
+        "interaction": "7:214",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9547",
+        "label": "Settings",
+        "interaction": "7:215",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      },
+      {
+        "from": "5:9388",
+        "source": "5:9552",
+        "label": "Integrations",
+        "interaction": "7:216",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:871",
+        "source": "5:890",
+        "label": "Home",
+        "interaction": "7:217",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:871",
+        "source": "5:904",
+        "label": "Overview",
+        "interaction": "7:218",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:871",
+        "source": "5:909",
+        "label": "Client Intake",
+        "interaction": "7:219",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:871",
+        "source": "5:914",
+        "label": "Cases & Matters",
+        "interaction": "7:220",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:871",
+        "source": "5:919",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:221",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:871",
+        "source": "5:924",
+        "label": "Calendar",
+        "interaction": "7:222",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:871",
+        "source": "5:938",
+        "label": "Files & Documents",
+        "interaction": "7:223",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:871",
+        "source": "5:943",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:224",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:871",
+        "source": "5:948",
+        "label": "Research & Authorities",
+        "interaction": "7:225",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:871",
+        "source": "5:963",
+        "label": "Submissions & Filings",
+        "interaction": "7:226",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:871",
+        "source": "5:1006",
+        "label": "Human Review Queue",
+        "interaction": "7:227",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:871",
+        "source": "5:1011",
+        "label": "Workflow Activity",
+        "interaction": "7:228",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:871",
+        "source": "5:1016",
+        "label": "Audit History",
+        "interaction": "7:229",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:871",
+        "source": "5:1035",
+        "label": "Integrations",
+        "interaction": "7:230",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1851"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1870",
+        "label": "Home",
+        "interaction": "7:231",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:1333"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1884",
+        "label": "Overview",
+        "interaction": "7:232",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5235"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1889",
+        "label": "Client Intake",
+        "interaction": "7:233",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:4587"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1894",
+        "label": "Cases & Matters",
+        "interaction": "7:234",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:5849"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1899",
+        "label": "Tasks & Deadlines",
+        "interaction": "7:235",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7265"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1904",
+        "label": "Calendar",
+        "interaction": "7:236",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:7729"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1918",
+        "label": "Files & Documents",
+        "interaction": "7:237",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8910"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1923",
+        "label": "Evidence & Exhibits",
+        "interaction": "7:238",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8118"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1928",
+        "label": "Research & Authorities",
+        "interaction": "7:239",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9388"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1943",
+        "label": "Submissions & Filings",
+        "interaction": "7:240",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:8488"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1986",
+        "label": "Human Review Queue",
+        "interaction": "7:241",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:6834"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1991",
+        "label": "Workflow Activity",
+        "interaction": "7:242",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:9"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:1996",
+        "label": "Audit History",
+        "interaction": "7:243",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:440"
+      },
+      {
+        "from": "5:1851",
+        "source": "5:2010",
+        "label": "Settings",
+        "interaction": "7:244",
+        "event": "ON_CLICK",
+        "action": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION",
+        "to": "5:871"
+      }
+    ]
+  },
+  "screens": [
+    {
+      "key": "home",
+      "name": "Welcome — ZiaFlow Legal",
+      "visibleContext": "Home",
+      "defaultState": "Welcome hero and priority briefing, four compact summaries, five module groups. Home is highlighted. Morales has one evidence blocker and three pending reviews.",
+      "visibleControls": "Cases & Matters, Evidence & Exhibits and Human Review Queue are numbered shortcuts. Go to Practice Overview and All deadlines are visible. The module grid contains 21 labels.",
+      "role": "Home",
+      "width": 1280,
+      "height": 1347.53,
+      "frames": [
+        {
+          "id": "5:1333",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-1333",
+          "authored": {
+            "x": 1280,
+            "y": 1347.5279541015625
+          },
+          "nodeCount": 518,
+          "start": "Zia Legal Pilot",
+          "outgoing": 31,
+          "incoming": 15,
+          "classification": "linked destination"
+        },
+        {
+          "id": "5:3622",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-3622",
+          "authored": {
+            "x": 1280,
+            "y": 1347.5279541015625
+          },
+          "nodeCount": 518,
+          "start": null,
+          "outgoing": 0,
+          "incoming": 0,
+          "classification": "unlinked duplicate"
+        }
+      ],
+      "prototypeTarget": "5:1333",
+      "appPath": "/",
+      "pr5Path": null
+    },
+    {
+      "key": "overview",
+      "name": "Practice Overview",
+      "visibleContext": "Workspace › Overview",
+      "defaultState": "Four metrics show 42 active matters, 4 pending inquiries, 7 upcoming deadlines and 3 awaiting human review. Docket pulse, filtered active matters table on left, deadlines and AI review on right. All is selected.",
+      "visibleControls": "New intake, New matter, View all matters, View calendar, View queue and Open in Review Queue. Matter tabs include Litigation, Transactional and Regulatory.",
+      "role": "module",
+      "width": 1280,
+      "height": 1150.53,
+      "frames": [
+        {
+          "id": "5:5235",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-5235",
+          "authored": {
+            "x": 1280,
+            "y": 1150.531982421875
+          },
+          "nodeCount": 614,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 17,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:5235",
+      "appPath": "/overview",
+      "pr5Path": null
+    },
+    {
+      "key": "intake",
+      "name": "Client Intake",
+      "visibleContext": "Workspace › Client Intake",
+      "defaultState": "Four metrics above queue and detail panes. All is selected. DEMO-01 is open with SLA countdown, potential duplicate, contact and assignment cards, supervised summary, proposed actions and raw payload.",
+      "visibleControls": "Filter or export, add an inquiry, filter urgency and assignment, resolve duplicate, record acknowledgment and simulate overdue SLA. No alternate result frame identified.",
+      "role": "module",
+      "width": 1280,
+      "height": 1723.02,
+      "frames": [
+        {
+          "id": "5:4587",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-4587",
+          "authored": {
+            "x": 1280,
+            "y": 1723.02001953125
+          },
+          "nodeCount": 648,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 16,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:4587",
+      "appPath": "/intake",
+      "pr5Path": null
+    },
+    {
+      "key": "cases",
+      "name": "Cases & Matters",
+      "visibleContext": "Workspace › Cases & Matters",
+      "defaultState": "42 active, 5 urgent, 6 pending client action, 3 AI-assisted. All, all owners, all stages, page 1. Six rows with owner, stage, deadline and status. Morales, Sonoran, Desert Ridge, Sterling, Camelback and Solstice are distinct fixtures.",
+      "visibleControls": "Export docket, New matter, practice tabs, filters, search, pagination and Open matter on each row. Only Morales has a visible detail frame.",
+      "role": "module",
+      "width": 1280,
+      "height": 1110.09,
+      "frames": [
+        {
+          "id": "5:5849",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-5849",
+          "authored": {
+            "x": 1280,
+            "y": 1110.0899658203125
+          },
+          "nodeCount": 535,
+          "start": null,
+          "outgoing": 15,
+          "incoming": 18,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:5849",
+      "appPath": "/cases",
+      "pr5Path": null
+    },
+    {
+      "key": "matter",
+      "name": "Matter Detail",
+      "visibleContext": "Cases & Matters › matter name",
+      "defaultState": "Synthetic Morales matter, Paralegal selected, external export blocked. Page 2 redaction gate with preserved original and unprepared working copy, summary cards, parties, timeline, linked exhibits and drafts.",
+      "visibleControls": "All matters, role switch, Review blocker, inspect page 2, prepare copy and disabled internal approval. Evidence and review links also have PR #5 mappings.",
+      "role": "detail",
+      "width": 1280,
+      "height": 1630.36,
+      "frames": [
+        {
+          "id": "5:6384",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-6384",
+          "authored": {
+            "x": 1280,
+            "y": 1630.3560791015625
+          },
+          "nodeCount": 450,
+          "start": null,
+          "outgoing": 18,
+          "incoming": 1,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:6384",
+      "appPath": "/matter",
+      "pr5Path": "/"
+    },
+    {
+      "key": "evidence",
+      "name": "Evidence & Exhibits",
+      "visibleContext": "Legal Resources › Evidence & Exhibits",
+      "defaultState": "Four tiles with 3 exhibits, 2 verified sources, 1 blocker and review gate. Searchable custody table has EX-01 and EX-02 verified, EX-03 blocked at page 2.",
+      "visibleControls": "Export exhibit list, Log exhibit, Open Queue, search, select row and Open source. No derivative visible in this starting state.",
+      "role": "module",
+      "width": 1280,
+      "height": 1099.35,
+      "frames": [
+        {
+          "id": "5:8118",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-8118",
+          "authored": {
+            "x": 1280,
+            "y": 1099.3499755859375
+          },
+          "nodeCount": 370,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 18,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:8118",
+      "appPath": "/evidence",
+      "pr5Path": "/evidence.html"
+    },
+    {
+      "key": "queue",
+      "name": "Human Review Queue",
+      "visibleContext": "AI & Automation › Human Review Queue",
+      "defaultState": "Paralegal and Pending selected. Three proposals. I-10 Liability & Fault Chronology is selected with verification checklist, draft, citations and source cards. Medical Specials is blocked. The third proposal covers intake triage.",
+      "visibleControls": "Role switch, Review policy, Pending or Approved, select proposal, edit inline, inspect sources, return for revision and approval. PR #5 focuses the blocked proposal instead.",
+      "role": "module",
+      "width": 1280,
+      "height": 1306.52,
+      "frames": [
+        {
+          "id": "5:6834",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-6834",
+          "authored": {
+            "x": 1280,
+            "y": 1306.5159912109375
+          },
+          "nodeCount": 432,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 18,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:6834",
+      "appPath": "/queue",
+      "pr5Path": "/review.html"
+    },
+    {
+      "key": "workflows",
+      "name": "Workflow Activity",
+      "visibleContext": "AI & Automation › Workflow Activity",
+      "defaultState": "Four metrics show 86 runs, 98.8% success, 4 paused and 14s average. Pipeline distribution and daily runs above recent execution table. Human Gate and Completed rows.",
+      "visibleControls": "Pause triggers, Run workflow and filter by workflow or matter.",
+      "role": "module",
+      "width": 1280,
+      "height": 1099.35,
+      "frames": [
+        {
+          "id": "5:9",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-9",
+          "authored": {
+            "x": 1280,
+            "y": 1099.3499755859375
+          },
+          "nodeCount": 431,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 16,
+          "classification": "linked destination"
+        },
+        {
+          "id": "5:2298",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-2298",
+          "authored": {
+            "x": 1280,
+            "y": 1099.3499755859375
+          },
+          "nodeCount": 431,
+          "start": null,
+          "outgoing": 0,
+          "incoming": 0,
+          "classification": "unlinked duplicate"
+        }
+      ],
+      "prototypeTarget": "5:9",
+      "appPath": "/workflows",
+      "pr5Path": null
+    },
+    {
+      "key": "audit",
+      "name": "Audit History",
+      "visibleContext": "AI & Automation › Audit History",
+      "defaultState": "1,420 logged events, 318 sign-offs, 0 privilege alerts, 7-year retention. Category breakdown and weekly volume above compliance ledger. Verified and AI Logged rows.",
+      "visibleControls": "Verify hash chain, Export audit log and search by actor, event or matter.",
+      "role": "module",
+      "width": 1280,
+      "height": 1099.35,
+      "frames": [
+        {
+          "id": "5:440",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-440",
+          "authored": {
+            "x": 1280,
+            "y": 1099.3499755859375
+          },
+          "nodeCount": 431,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 16,
+          "classification": "linked destination"
+        },
+        {
+          "id": "5:2729",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-2729",
+          "authored": {
+            "x": 1280,
+            "y": 1099.3499755859375
+          },
+          "nodeCount": 431,
+          "start": null,
+          "outgoing": 0,
+          "incoming": 0,
+          "classification": "unlinked duplicate"
+        }
+      ],
+      "prototypeTarget": "5:440",
+      "appPath": "/audit",
+      "pr5Path": null
+    },
+    {
+      "key": "tasks",
+      "name": "Tasks & Deadlines",
+      "visibleContext": "Workspace › Tasks & Deadlines",
+      "defaultState": "19 open, 5 due this week, 0 overdue and 14 completed in seven days. Six unchecked tasks, All open selected, earliest due first. Rule alerts and team workload at right.",
+      "visibleControls": "Sync court rules, New task, Court deadlines, Assigned to me, sorting and task checkboxes.",
+      "role": "module",
+      "width": 1280,
+      "height": 1050.94,
+      "frames": [
+        {
+          "id": "5:7265",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-7265",
+          "authored": {
+            "x": 1280,
+            "y": 1050.93994140625
+          },
+          "nodeCount": 464,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 17,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:7265",
+      "appPath": "/tasks",
+      "pr5Path": null
+    },
+    {
+      "key": "calendar",
+      "name": "Calendar",
+      "visibleContext": "Workspace › Calendar",
+      "defaultState": "Practice calendar in Month mode. February 2026 grid includes Friday January 30 highlighted. Selected-day events and upcoming court appearances at right.",
+      "visibleControls": "Month, Week, Agenda, Schedule event, Today and previous or next. Other view layouts are unverified.",
+      "role": "module",
+      "width": 1280,
+      "height": 1050.94,
+      "frames": [
+        {
+          "id": "5:7729",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-7729",
+          "authored": {
+            "x": 1280,
+            "y": 1050.93994140625
+          },
+          "nodeCount": 389,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 16,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:7729",
+      "appPath": "/calendar",
+      "pr5Path": null
+    },
+    {
+      "key": "filings",
+      "name": "Submissions & Filings",
+      "visibleContext": "Legal Resources › Submissions & Filings",
+      "defaultState": "Four metrics show 4 in review, 2 due, 12 accepted and 1.4-day turnaround. Court and portal breakdown with pipeline status tiles above submission docket. Sign-off, review and accepted rows.",
+      "visibleControls": "Filing receipts, prepare filing checklist and docket action. No live filing action established.",
+      "role": "module",
+      "width": 1280,
+      "height": 1133.11,
+      "frames": [
+        {
+          "id": "5:8488",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-8488",
+          "authored": {
+            "x": 1280,
+            "y": 1133.1051025390625
+          },
+          "nodeCount": 422,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 16,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:8488",
+      "appPath": "/filings",
+      "pr5Path": null
+    },
+    {
+      "key": "files",
+      "name": "Files & Documents",
+      "visibleContext": "Legal Resources › Files & Documents",
+      "defaultState": "1,284 indexed documents, 14 pending, 196 privileged or sealed, 99.2% OCR and citation health. Repository categories and weekly activity above recent files. Mixed approval and privilege states.",
+      "visibleControls": "New folder, Upload document, status filter and search by name or Bates number.",
+      "role": "module",
+      "width": 1280,
+      "height": 1144.99,
+      "frames": [
+        {
+          "id": "5:8910",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-8910",
+          "authored": {
+            "x": 1280,
+            "y": 1144.991943359375
+          },
+          "nodeCount": 478,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 16,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:8910",
+      "appPath": "/files",
+      "pr5Path": null
+    },
+    {
+      "key": "research",
+      "name": "Research & Authorities",
+      "visibleContext": "Legal Resources › Research & Authorities",
+      "defaultState": "184 saved authorities, 11 active memos, 3 alerts and 98.4% verified citations. Jurisdiction and treatment summaries above cited authorities table. Good Law and Caution rows.",
+      "visibleControls": "Verify citations, New research memo and citation or case search.",
+      "role": "module",
+      "width": 1280,
+      "height": 1099.35,
+      "frames": [
+        {
+          "id": "5:9388",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-9388",
+          "authored": {
+            "x": 1280,
+            "y": 1099.3499755859375
+          },
+          "nodeCount": 420,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 16,
+          "classification": "linked destination"
+        }
+      ],
+      "prototypeTarget": "5:9388",
+      "appPath": "/research",
+      "pr5Path": null
+    },
+    {
+      "key": "settings",
+      "name": "Settings",
+      "visibleContext": "Administration › Settings",
+      "defaultState": "18 licensed seats, 100% MFA, 142 GB storage and 7-year retention. Storage and role charts. Human review, partner MFA, redaction scan and portal link expiry all checked. Member table shows verified MFA.",
+      "visibleControls": "Security report, Save changes, four policy controls and member filter. No settings changes were made.",
+      "role": "module",
+      "width": 1280,
+      "height": 1099.35,
+      "frames": [
+        {
+          "id": "5:871",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-871",
+          "authored": {
+            "x": 1280,
+            "y": 1099.3499755859375
+          },
+          "nodeCount": 462,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 15,
+          "classification": "linked destination"
+        },
+        {
+          "id": "5:3160",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-3160",
+          "authored": {
+            "x": 1280,
+            "y": 1099.3499755859375
+          },
+          "nodeCount": 462,
+          "start": null,
+          "outgoing": 0,
+          "incoming": 0,
+          "classification": "unlinked duplicate"
+        }
+      ],
+      "prototypeTarget": "5:871",
+      "appPath": "/settings",
+      "pr5Path": null
+    },
+    {
+      "key": "integrations",
+      "name": "Integrations",
+      "visibleContext": "Administration › Integrations",
+      "defaultState": "11 apps, 99.8% sync success, 142 ms latency, 1 pending re-auth. Connector volume and daily webhook charts above five systems. PACER re-auth due in four days, four other rows connected in the mockup.",
+      "visibleControls": "API keys, Add integration and search by connector or category. Displayed status is fictional. No credentials or connections verified.",
+      "role": "module",
+      "width": 1280,
+      "height": 1113,
+      "frames": [
+        {
+          "id": "5:1851",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-1851",
+          "authored": {
+            "x": 1280,
+            "y": 1113.0020751953125
+          },
+          "nodeCount": 447,
+          "start": null,
+          "outgoing": 14,
+          "incoming": 15,
+          "classification": "linked destination"
+        },
+        {
+          "id": "5:4140",
+          "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-4140",
+          "authored": {
+            "x": 1280,
+            "y": 1113.0020751953125
+          },
+          "nodeCount": 447,
+          "start": null,
+          "outgoing": 0,
+          "incoming": 0,
+          "classification": "unlinked duplicate"
+        }
+      ],
+      "prototypeTarget": "5:1851",
+      "appPath": "/integrations",
+      "pr5Path": null
+    }
+  ],
+  "unresolvedModules": [
+    {
+      "label": "Knowledge Library",
+      "frame": null,
+      "prototypeTarget": null,
+      "appPath": null,
+      "instances": [
+        {
+          "screen": "5:1333",
+          "id": "5:1418"
+        },
+        {
+          "screen": "5:1333",
+          "id": "5:1716"
+        },
+        {
+          "screen": "5:5235",
+          "id": "5:5310"
+        },
+        {
+          "screen": "5:4587",
+          "id": "5:4662"
+        },
+        {
+          "screen": "5:5849",
+          "id": "5:5927"
+        },
+        {
+          "screen": "5:6384",
+          "id": "5:6462"
+        },
+        {
+          "screen": "5:8118",
+          "id": "5:8203"
+        },
+        {
+          "screen": "5:6834",
+          "id": "5:6912"
+        },
+        {
+          "screen": "5:9",
+          "id": "5:94"
+        },
+        {
+          "screen": "5:440",
+          "id": "5:525"
+        },
+        {
+          "screen": "5:7265",
+          "id": "5:7343"
+        },
+        {
+          "screen": "5:7729",
+          "id": "5:7807"
+        },
+        {
+          "screen": "5:8488",
+          "id": "5:8573"
+        },
+        {
+          "screen": "5:8910",
+          "id": "5:8995"
+        },
+        {
+          "screen": "5:9388",
+          "id": "5:9473"
+        },
+        {
+          "screen": "5:871",
+          "id": "5:956"
+        },
+        {
+          "screen": "5:1851",
+          "id": "5:1936"
+        }
+      ],
+      "evidence": "Visible text only. No prototype action or matching destination."
+    },
+    {
+      "label": "Templates",
+      "frame": null,
+      "prototypeTarget": null,
+      "appPath": null,
+      "instances": [
+        {
+          "screen": "5:1333",
+          "id": "5:1423"
+        },
+        {
+          "screen": "5:1333",
+          "id": "5:1721"
+        },
+        {
+          "screen": "5:5235",
+          "id": "5:5315"
+        },
+        {
+          "screen": "5:4587",
+          "id": "5:4667"
+        },
+        {
+          "screen": "5:5849",
+          "id": "5:5932"
+        },
+        {
+          "screen": "5:6384",
+          "id": "5:6467"
+        },
+        {
+          "screen": "5:8118",
+          "id": "5:8208"
+        },
+        {
+          "screen": "5:6834",
+          "id": "5:6917"
+        },
+        {
+          "screen": "5:9",
+          "id": "5:99"
+        },
+        {
+          "screen": "5:440",
+          "id": "5:530"
+        },
+        {
+          "screen": "5:7265",
+          "id": "5:7348"
+        },
+        {
+          "screen": "5:7729",
+          "id": "5:7812"
+        },
+        {
+          "screen": "5:8488",
+          "id": "5:8578"
+        },
+        {
+          "screen": "5:8910",
+          "id": "5:9000"
+        },
+        {
+          "screen": "5:9388",
+          "id": "5:9478"
+        },
+        {
+          "screen": "5:871",
+          "id": "5:961"
+        },
+        {
+          "screen": "5:1851",
+          "id": "5:1941"
+        }
+      ],
+      "evidence": "Visible text only. No prototype action or matching destination."
+    },
+    {
+      "label": "Communications",
+      "frame": null,
+      "prototypeTarget": null,
+      "appPath": null,
+      "instances": [
+        {
+          "screen": "5:1333",
+          "id": "5:1442"
+        },
+        {
+          "screen": "5:1333",
+          "id": "5:1741"
+        },
+        {
+          "screen": "5:5235",
+          "id": "5:5334"
+        },
+        {
+          "screen": "5:4587",
+          "id": "5:4686"
+        },
+        {
+          "screen": "5:5849",
+          "id": "5:5951"
+        },
+        {
+          "screen": "5:6384",
+          "id": "5:6486"
+        },
+        {
+          "screen": "5:8118",
+          "id": "5:8227"
+        },
+        {
+          "screen": "5:6834",
+          "id": "5:6936"
+        },
+        {
+          "screen": "5:9",
+          "id": "5:118"
+        },
+        {
+          "screen": "5:440",
+          "id": "5:549"
+        },
+        {
+          "screen": "5:7265",
+          "id": "5:7367"
+        },
+        {
+          "screen": "5:7729",
+          "id": "5:7831"
+        },
+        {
+          "screen": "5:8488",
+          "id": "5:8597"
+        },
+        {
+          "screen": "5:8910",
+          "id": "5:9019"
+        },
+        {
+          "screen": "5:9388",
+          "id": "5:9497"
+        },
+        {
+          "screen": "5:871",
+          "id": "5:980"
+        },
+        {
+          "screen": "5:1851",
+          "id": "5:1960"
+        }
+      ],
+      "evidence": "Visible text only. No prototype action or matching destination."
+    },
+    {
+      "label": "Clients & Counsel",
+      "frame": null,
+      "prototypeTarget": null,
+      "appPath": null,
+      "instances": [
+        {
+          "screen": "5:1333",
+          "id": "5:1447"
+        },
+        {
+          "screen": "5:1333",
+          "id": "5:1746"
+        },
+        {
+          "screen": "5:5235",
+          "id": "5:5339"
+        },
+        {
+          "screen": "5:4587",
+          "id": "5:4691"
+        },
+        {
+          "screen": "5:5849",
+          "id": "5:5956"
+        },
+        {
+          "screen": "5:6384",
+          "id": "5:6491"
+        },
+        {
+          "screen": "5:8118",
+          "id": "5:8232"
+        },
+        {
+          "screen": "5:6834",
+          "id": "5:6941"
+        },
+        {
+          "screen": "5:9",
+          "id": "5:123"
+        },
+        {
+          "screen": "5:440",
+          "id": "5:554"
+        },
+        {
+          "screen": "5:7265",
+          "id": "5:7372"
+        },
+        {
+          "screen": "5:7729",
+          "id": "5:7836"
+        },
+        {
+          "screen": "5:8488",
+          "id": "5:8602"
+        },
+        {
+          "screen": "5:8910",
+          "id": "5:9024"
+        },
+        {
+          "screen": "5:9388",
+          "id": "5:9502"
+        },
+        {
+          "screen": "5:871",
+          "id": "5:985"
+        },
+        {
+          "screen": "5:1851",
+          "id": "5:1965"
+        }
+      ],
+      "evidence": "Visible text only. No prototype action or matching destination."
+    },
+    {
+      "label": "Courts & Directory",
+      "frame": null,
+      "prototypeTarget": null,
+      "appPath": null,
+      "instances": [
+        {
+          "screen": "5:1333",
+          "id": "5:1452"
+        },
+        {
+          "screen": "5:1333",
+          "id": "5:1751"
+        },
+        {
+          "screen": "5:5235",
+          "id": "5:5344"
+        },
+        {
+          "screen": "5:4587",
+          "id": "5:4696"
+        },
+        {
+          "screen": "5:5849",
+          "id": "5:5961"
+        },
+        {
+          "screen": "5:6384",
+          "id": "5:6496"
+        },
+        {
+          "screen": "5:8118",
+          "id": "5:8237"
+        },
+        {
+          "screen": "5:6834",
+          "id": "5:6946"
+        },
+        {
+          "screen": "5:9",
+          "id": "5:128"
+        },
+        {
+          "screen": "5:440",
+          "id": "5:559"
+        },
+        {
+          "screen": "5:7265",
+          "id": "5:7377"
+        },
+        {
+          "screen": "5:7729",
+          "id": "5:7841"
+        },
+        {
+          "screen": "5:8488",
+          "id": "5:8607"
+        },
+        {
+          "screen": "5:8910",
+          "id": "5:9029"
+        },
+        {
+          "screen": "5:9388",
+          "id": "5:9507"
+        },
+        {
+          "screen": "5:871",
+          "id": "5:990"
+        },
+        {
+          "screen": "5:1851",
+          "id": "5:1970"
+        }
+      ],
+      "evidence": "Visible text only. No prototype action or matching destination."
+    },
+    {
+      "label": "AI Assistants",
+      "frame": null,
+      "prototypeTarget": null,
+      "appPath": null,
+      "instances": [
+        {
+          "screen": "5:1333",
+          "id": "5:1466"
+        },
+        {
+          "screen": "5:1333",
+          "id": "5:1766"
+        },
+        {
+          "screen": "5:5235",
+          "id": "5:5358"
+        },
+        {
+          "screen": "5:4587",
+          "id": "5:4710"
+        },
+        {
+          "screen": "5:5849",
+          "id": "5:5975"
+        },
+        {
+          "screen": "5:6384",
+          "id": "5:6510"
+        },
+        {
+          "screen": "5:8118",
+          "id": "5:8251"
+        },
+        {
+          "screen": "5:6834",
+          "id": "5:6960"
+        },
+        {
+          "screen": "5:9",
+          "id": "5:142"
+        },
+        {
+          "screen": "5:440",
+          "id": "5:573"
+        },
+        {
+          "screen": "5:7265",
+          "id": "5:7391"
+        },
+        {
+          "screen": "5:7729",
+          "id": "5:7855"
+        },
+        {
+          "screen": "5:8488",
+          "id": "5:8621"
+        },
+        {
+          "screen": "5:8910",
+          "id": "5:9043"
+        },
+        {
+          "screen": "5:9388",
+          "id": "5:9521"
+        },
+        {
+          "screen": "5:871",
+          "id": "5:1004"
+        },
+        {
+          "screen": "5:1851",
+          "id": "5:1984"
+        }
+      ],
+      "evidence": "Visible text only. No prototype action or matching destination."
+    },
+    {
+      "label": "Help & Procedures",
+      "frame": null,
+      "prototypeTarget": null,
+      "appPath": null,
+      "instances": [
+        {
+          "screen": "5:1333",
+          "id": "5:1505"
+        },
+        {
+          "screen": "5:1333",
+          "id": "5:1815"
+        },
+        {
+          "screen": "5:5235",
+          "id": "5:5397"
+        },
+        {
+          "screen": "5:4587",
+          "id": "5:4749"
+        },
+        {
+          "screen": "5:5849",
+          "id": "5:6014"
+        },
+        {
+          "screen": "5:6384",
+          "id": "5:6549"
+        },
+        {
+          "screen": "5:8118",
+          "id": "5:8290"
+        },
+        {
+          "screen": "5:6834",
+          "id": "5:6999"
+        },
+        {
+          "screen": "5:9",
+          "id": "5:181"
+        },
+        {
+          "screen": "5:440",
+          "id": "5:612"
+        },
+        {
+          "screen": "5:7265",
+          "id": "5:7430"
+        },
+        {
+          "screen": "5:7729",
+          "id": "5:7894"
+        },
+        {
+          "screen": "5:8488",
+          "id": "5:8660"
+        },
+        {
+          "screen": "5:8910",
+          "id": "5:9082"
+        },
+        {
+          "screen": "5:9388",
+          "id": "5:9560"
+        },
+        {
+          "screen": "5:871",
+          "id": "5:1043"
+        },
+        {
+          "screen": "5:1851",
+          "id": "5:2023"
+        }
+      ],
+      "evidence": "Visible text only. No prototype action or matching destination."
+    }
+  ],
+  "mobile": {
+    "id": "5:4",
+    "url": "https://www.figma.com/design/E658orti48zDqynu940Jxo/Zia-Legal-Pilot?node-id=5-4",
+    "width": 375,
+    "height": 1080,
+    "content": "blank",
+    "acceptance": "adaptation only"
+  },
+  "excluded": [
+    "5:3",
+    "5:5",
+    "5:7",
+    "5:8",
+    "5:9810",
+    "5:9811",
+    "5:9808"
+  ],
+  "pr5": {
+    "url": "https://github.com/ziaflow/ziaflow-legal-dashboard/pull/5",
+    "sha": "07557efc8baabaf63f7b3e18ea900501085b0a60",
+    "sourceFiles": {
+      "test.mjs": "5bb766def8a95f861aca50a9a6bd5b415c960e65",
+      "routes-test.mjs": "00bd40851082cd7a4b3039657cc8d6c1db279dc3",
+      "walkthrough.mjs": "2e99f6858f74c2f5654f4c33ad33b884efd63ccf",
+      "preview/server.mjs": "fab371a31ed131eeaed785a3078e64745a81fa79",
+      "preview/templates.mjs": "109446b58e7e24e77d25a4e2f821dd92608b8e8e",
+      "preview/assets.mjs": "b6073e481b446a86324998db966743338f7174f0",
+      "nav.json": "2ed675d03e9867f20bcb1286494c5a0a7db7aff6",
+      "package.json": "59f1617f87f3a1c02d57c55853d0d0ceadd59870"
+    },
+    "bindings": {
+      "matter": {
+        "5:6449": "/evidence.html",
+        "5:6512": "/review.html",
+        "5:6606": "/evidence.html",
+        "5:6611": "/review.html"
+      },
+      "evidence": {
+        "5:8253": "/review.html"
+      },
+      "queue": {
+        "5:6899": "/evidence.html"
+      }
+    },
+    "queueSelection": "Medical Specials & Damages Summary",
+    "appDefault": "I-10 Liability & Fault Chronology",
+    "runtimeOverride": {
+      "5:6606": {
+        "native": "/evidence/EX-03/page/2",
+        "emulated": "/api/router?view=original",
+        "paralegalStatus": 403,
+        "attorneyStatus": 200
+      }
+    }
+  },
+  "sourceSHA256": "206a6083bae83a483ca0395f87bbe828cecb8d0eb49b052f8cd4b930e816ba25",
+  "notes": [
+    "No authored mobile UI. 5:4 is blank and has no children or interactions.",
+    "No component sets, instances or alternate-state overlays on Page 1.",
+    "The internal canvas contains an unlinked HTML import of Practice overview, outside Page 1.",
+    "The signed-in team search returned no matching Make file. The linked Design export is the implementation source.",
+    "Only Welcome uses an image fill on connected screens.",
+    "Node 5:6606 targets Evidence in Design. Preserve the deeper page-specific role check in the interactive review flow."
+  ]
+}
