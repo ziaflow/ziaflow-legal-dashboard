@@ -1,0 +1,2 @@
+# Preserve and hash the Legislature's raw response bytes.
+legal_pilot/data/chapter24.html -text -diff

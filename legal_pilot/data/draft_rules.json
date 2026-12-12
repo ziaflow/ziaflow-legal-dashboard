@@ -1,0 +1,183 @@
+[
+  {
+    "key": "civil-font",
+    "court": "Maricopa County Superior Court",
+    "jurisdiction": "AZ",
+    "document_types": [
+      "civil_motion",
+      "civil_response"
+    ],
+    "citation": "Ariz. R. Civ. P. 5.2(b)(1)(B)",
+    "source_url": "https://superiorcourt.maricopa.gov/llrc/arizona-court-rules-and-orders/",
+    "source": {
+      "url": "https://superiorcourt.maricopa.gov/llrc/arizona-court-rules-and-orders/",
+      "retrieved_at": "2026-12-05T21:53:28.560146+00:00",
+      "sha256": "48da856f725e438191993cffbc55ef42ff06571d43f8aba0b871a52cb1125248"
+    },
+    "check": {
+      "kind": "manual"
+    }
+  },
+  {
+    "key": "civil-pages",
+    "court": "Maricopa County Superior Court",
+    "jurisdiction": "AZ",
+    "document_types": [
+      "civil_motion",
+      "civil_response"
+    ],
+    "citation": "Ariz. R. Civ. P. 7.1",
+    "source_url": "https://superiorcourt.maricopa.gov/llrc/arizona-court-rules-and-orders/",
+    "source": {
+      "url": "https://superiorcourt.maricopa.gov/llrc/arizona-court-rules-and-orders/",
+      "retrieved_at": "2026-12-05T21:53:28.560146+00:00",
+      "sha256": "48da856f725e438191993cffbc55ef42ff06571d43f8aba0b871a52cb1125248"
+    },
+    "check": {
+      "kind": "page_count",
+      "maximum": 17
+    }
+  },
+  {
+    "key": "maricopa-local",
+    "court": "Maricopa County Superior Court",
+    "jurisdiction": "AZ",
+    "document_types": [
+      "civil_motion",
+      "civil_response"
+    ],
+    "citation": "Maricopa County Superior Court local rules and administrative orders",
+    "source_url": "https://superiorcourt.maricopa.gov/llrc/arizona-court-rules-and-orders/",
+    "source": {
+      "url": "https://superiorcourt.maricopa.gov/llrc/arizona-court-rules-and-orders/",
+      "retrieved_at": "2026-12-05T21:53:28.560146+00:00",
+      "sha256": "48da856f725e438191993cffbc55ef42ff06571d43f8aba0b871a52cb1125248"
+    },
+    "check": {
+      "kind": "manual"
+    }
+  },
+  {
+    "key": "appellate-font",
+    "court": "Arizona Court of Appeals Division One",
+    "jurisdiction": "AZ",
+    "document_types": [
+      "opening_brief",
+      "answering_brief",
+      "reply_brief"
+    ],
+    "citation": "ARCAP 4(b)(2)",
+    "source_url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+    "source": {
+      "url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+      "retrieved_at": "2026-12-05T21:53:28.628083+00:00",
+      "sha256": "f2eaaf3dee05672b9309594f710a3426bb9bbe329da6fb499132df699f760405"
+    },
+    "check": {
+      "kind": "font",
+      "minimum": 14
+    }
+  },
+  {
+    "key": "appellate-margins",
+    "court": "Arizona Court of Appeals Division One",
+    "jurisdiction": "AZ",
+    "document_types": [
+      "opening_brief",
+      "answering_brief",
+      "reply_brief"
+    ],
+    "citation": "ARCAP 4(b)(7)",
+    "source_url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+    "source": {
+      "url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+      "retrieved_at": "2026-12-05T21:53:28.628083+00:00",
+      "sha256": "f2eaaf3dee05672b9309594f710a3426bb9bbe329da6fb499132df699f760405"
+    },
+    "check": {
+      "kind": "margins",
+      "minimum": 1
+    }
+  },
+  {
+    "key": "appellate-numbering",
+    "court": "Arizona Court of Appeals Division One",
+    "jurisdiction": "AZ",
+    "document_types": [
+      "opening_brief",
+      "answering_brief",
+      "reply_brief"
+    ],
+    "citation": "ARCAP 4(b)(7)",
+    "source_url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+    "source": {
+      "url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+      "retrieved_at": "2026-12-05T21:53:28.628083+00:00",
+      "sha256": "f2eaaf3dee05672b9309594f710a3426bb9bbe329da6fb499132df699f760405"
+    },
+    "check": {
+      "kind": "numbering"
+    }
+  },
+  {
+    "key": "appellate-sections",
+    "court": "Arizona Court of Appeals Division One",
+    "jurisdiction": "AZ",
+    "document_types": [
+      "opening_brief",
+      "answering_brief",
+      "reply_brief"
+    ],
+    "citation": "ARCAP 13",
+    "source_url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+    "source": {
+      "url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+      "retrieved_at": "2026-12-05T21:53:28.628083+00:00",
+      "sha256": "f2eaaf3dee05672b9309594f710a3426bb9bbe329da6fb499132df699f760405"
+    },
+    "check": {
+      "kind": "manual"
+    }
+  },
+  {
+    "key": "appellate-words",
+    "court": "Arizona Court of Appeals Division One",
+    "jurisdiction": "AZ",
+    "document_types": [
+      "opening_brief",
+      "answering_brief"
+    ],
+    "citation": "ARCAP 14(a)",
+    "source_url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+    "source": {
+      "url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+      "retrieved_at": "2026-12-05T21:53:28.628083+00:00",
+      "sha256": "f2eaaf3dee05672b9309594f710a3426bb9bbe329da6fb499132df699f760405"
+    },
+    "check": {
+      "kind": "word_count",
+      "maximum": 14000,
+      "include_tables": true
+    }
+  },
+  {
+    "key": "appellate-words",
+    "court": "Arizona Court of Appeals Division One",
+    "jurisdiction": "AZ",
+    "document_types": [
+      "reply_brief"
+    ],
+    "citation": "ARCAP 14(a)",
+    "source_url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+    "source": {
+      "url": "https://coa1.azcourts.gov/Filer-Information/Guide-for-Self-Representation",
+      "retrieved_at": "2026-12-05T21:53:28.628083+00:00",
+      "sha256": "f2eaaf3dee05672b9309594f710a3426bb9bbe329da6fb499132df699f760405"
+    },
+    "check": {
+      "kind": "word_count",
+      "maximum": 7000,
+      "include_tables": true
+    }
+  }
+]
