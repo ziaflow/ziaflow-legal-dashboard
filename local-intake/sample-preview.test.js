@@ -27,6 +27,17 @@ test('preview sample opens the case, source and unsent draft without login or pr
     });
     const click=label=>page.getByRole('button',{name:label,exact:true}).click();
     await page.goto(base+'/cases?sample=1');
+    await click('Find in sample records');
+    const search=page.getByRole('searchbox',{name:'Search the inquiry and attachments'});
+    await search.fill('mysterious nonexistent phrase');
+    assert.match(await page.getByRole('dialog').getByRole('status').innerText(),/No matching records/);
+    await search.fill('milepost');
+    assert.equal(await page.getByRole('dialog').getByRole('listitem').count(),1);
+    await click('Crash report · p. 1');
+    assert.match(await page.getByRole('dialog').innerText(),/milepost 152/);
+    await click('Back to search');
+    assert.equal(await search.inputValue(),'milepost');
+    await click('Close');
     await click('Open DEMO-01 intake');
     await click('Open message');
     await click('Crash report · p. 1');

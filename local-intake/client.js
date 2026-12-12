@@ -8,7 +8,7 @@ style.href = root+'intake.css';
 document.head.append(style);
 
 export function intakeTools({open, button, go, make, panel, notice, refresh, rename}) {
-  let active = false;
+  let active = false, sourceQuery = '';
   const sampleSources = fixture?.sources.map(({id,title,fact})=>({id,title,fact}));
   const sampleReview = fixture ? {
     item:'sample-review', summary:sampleSources, draft:fixture.draft, status:'unsent'
@@ -107,8 +107,42 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
     const box = open(result.title);
     const excerpt = make('blockquote',result.content);
     excerpt.className = 'intake-text';
-    const back = from === 'evidence' ? 'Back to inquiry sources' : from === 'review' ? 'Back to review' : 'Back to inquiry';
-    box.append(excerpt,button(back,()=>from === 'evidence' ? showSources() : show(from === 'review')));
+    const back = from === 'search' ? 'Back to search' : from === 'evidence' ? 'Back to inquiry sources' : from === 'review' ? 'Back to review' : 'Back to inquiry';
+    box.append(excerpt,button(back,()=>from === 'search' ? searchSample() : from === 'evidence' ? showSources() : show(from === 'review')));
+  }
+
+  function searchSample() {
+    const box = open('Find in sample records');
+    const input = make('input');
+    input.type = 'search';
+    input.id = 'sample-source-search';
+    input.value = sourceQuery;
+    const label = make('label','Search the inquiry and attachments');
+    label.htmlFor = input.id;
+    const status = make('p');
+    status.setAttribute('role','status');
+    const results = make('ul');
+    const renderMatches = () => {
+      sourceQuery = input.value;
+      const terms = sourceQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = fixture.sources.filter(source=>terms.every(term=>
+        (source.title+' '+source.text).toLowerCase().includes(term)));
+      status.textContent = terms.length === 0 ? 'Showing all three sample records.' :
+        hits.length ? hits.length+(hits.length===1?' matching record.':' matching records.') :
+        'No matching records. Try another word; the demo does not infer missing facts.';
+      results.replaceChildren(...hits.map(ref=>{
+        const item=make('li');
+        item.append(button(ref.title,()=>source(ref,'search')));
+        const matchedLine = ref.text.split('\n').find(line=>line.trim() &&
+          terms.some(term=>line.toLowerCase().includes(term)));
+        if(matchedLine)item.append(make('p',matchedLine));
+        return item;
+      }));
+    };
+    input.addEventListener('input',renderMatches);
+    box.append(make('p','Searches the three fictional records only. No web or legal research.'),label,input,status,results);
+    renderMatches();
+    input.focus();
   }
 
   async function showSources() {
@@ -216,7 +250,8 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
       strip.append(button(cases ? 'Open DEMO-01 intake' :
         evidence ? 'View inquiry sources' : queue ? queued ? 'Review follow-up' : 'Go to Client Intake' : 'Open message',
       ()=>cases ? go('/intake') : evidence ? showSources() : show(queue),true));
-      if(!sampleMode)strip.append(button('Sign out',logout));
+      if(sampleMode)strip.append(button('Find in sample records',searchSample));
+      else strip.append(button('Sign out',logout));
       strip.append(nav);
     }
     return strip;
