@@ -112,9 +112,19 @@ function postIsSameOrigin(req) {
   } catch { return false; }
 }
 
-export default function handler(req, res) {
+const views = new Map([
+  ['home', '/'], ['original', '/evidence/EX-03/page/2'], ['preview', '/preview'],
+  ...['paralegal','attorney','edit','prepare','approve'].map(action => [action,'/actions/'+action]),
+]);
+
+export default function handler(req, res, routeHint) {
   if (signingKey.length < 32) return send(res, 503, notice('Demo unavailable','The preview session key is not configured.'));
-  const path = new URL(req.url, 'http://localhost').pathname;
+  const url = new URL(req.url, 'http://localhost');
+  const view = url.searchParams.get('view') ?? req.query?.view;
+  const path = typeof routeHint === 'string' ? routeHint
+    : typeof view === 'string' ? views.get(view) ?? '/not-found'
+    : url.pathname === '/api/router' || url.pathname === '/api/router.mjs' ? '/'
+    : url.pathname;
   let s = load(req);
   if (req.method === 'GET' && path === '/') {
     if (!s) { s = fresh(); save(res, s); }
