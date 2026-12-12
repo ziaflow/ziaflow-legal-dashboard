@@ -3,11 +3,16 @@ import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
-import handler from '../server.js';
+import pilot from '../api/pilot.js';
 
 test('preview sample opens the case, source and unsent draft without login or private API access', async t=>{
   Object.assign(process.env,{VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'codex/legal-pilot-matter-workflow',PILOT_PUBLISHABLE_KEY:'sb_publishable_fixture'});
-  const server=createServer(handler).listen(0,'127.0.0.1');
+  const server=createServer((req,res)=>{
+    const url=new URL(req.url,'http://localhost');
+    url.searchParams.set('route',url.pathname.slice(1));
+    req.url='/api/pilot?'+url.searchParams;
+    return pilot(req,res);
+  }).listen(0,'127.0.0.1');
   await once(server,'listening');
   t.after(()=>server.close());
   const base='http://127.0.0.1:'+server.address().port;
