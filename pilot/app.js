@@ -88,15 +88,20 @@ function unavailable(title){
   box.append(make('p','Unavailable in this synthetic pilot. No live service is connected and no request was sent.'));
 }
 function go(path){
+  if(sampleMode && !new URL(path,location.origin).searchParams.has('sample')){
+    const next=new URL(path,location.origin); next.searchParams.set('sample','1'); path=next.pathname+next.search;
+  }
   if(location.pathname+location.search!==path)history.pushState(null,'',path);
   panel.close();window.scrollTo(0,0);render();
 }
 const review=reviewTools({open,button,notice,go,refresh:()=>render(false)});
 const production=document.body.hasAttribute('data-production');
 const hosted=document.body.hasAttribute('data-hosted-intake');
+const sampleMode=document.body.hasAttribute('data-sample-intake');
+const intakeGo=path=>go(sampleMode?path+'?sample=1':path);
 const intake=hosted||document.body.hasAttribute('data-local-intake')
   ? (await import(hosted?'/pilot-intake/client.js':'/local-intake/client.js')).intakeTools({
-      open,button,go,make,panel,notice,refresh:()=>render(false),
+      open,button,go:intakeGo,make,panel,notice,refresh:()=>render(false),
       rename:(id,text)=>caption(byId(id),text)
     })
   : null;
@@ -370,7 +375,7 @@ async function render(reset=true){
   app.replaceChildren(mobile.matches?compact(current):desktop(current));
   if(strip)app.prepend(strip);
   if(!selected&&['matter','queue','evidence'].includes(current.key)){
-    try{if(!production){await review.load();syncReview()}}catch(err){notice(err.message)}
+    try{if(!production&&!sampleMode){await review.load();syncReview()}}catch(err){notice(err.message)}
   }
   if(renderSerial===renderId)app.dataset.ready=current.id;
 }

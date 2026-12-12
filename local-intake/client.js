@@ -1,4 +1,6 @@
 const hosted = document.body.hasAttribute('data-hosted-intake');
+const sampleMode = document.body.hasAttribute('data-sample-intake');
+const fixture = sampleMode ? (await import('/pilot-intake/sample-fixture.js')).inquiry : null;
 const root = hosted ? '/pilot-intake/' : '/local-intake/';
 const style = document.createElement('link');
 style.rel = 'stylesheet';
@@ -7,12 +9,24 @@ document.head.append(style);
 
 export function intakeTools({open, button, go, make, panel, notice, refresh, rename}) {
   let active = false;
+  const sampleSources = fixture?.sources.map(({id,title,fact})=>({id,title,fact}));
+  const sampleReview = fixture ? {
+    item:'sample-review', summary:sampleSources, draft:fixture.draft, status:'unsent'
+  } : null;
   rename(4796, hosted?'Open inquiry':'Open sample');
   rename(7125, 'DEMO-01 · Intake follow-up');
   rename(7123, hosted?'Unsent only':'Local only');
   rename(7130, 'Review only');
 
   async function request(path, data) {
+    if(fixture){
+      if(path==='inquiry') return {id:fixture.id,subject:fixture.subject,sources:sampleSources,review:sampleReview};
+      if(path.startsWith('source/')){
+        const source=fixture.sources.find(({id})=>path==='source/'+id);
+        return source ? {title:source.title,content:source.text} : null;
+      }
+      return null; // Sample mode has no API writes, login or session.
+    }
     const response = await fetch(root + path, data === undefined ? {} : {
       method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
     });
@@ -139,7 +153,7 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
       return;
     }
     const box = open(record.id + ' · Intake follow-up');
-    box.append(make('small','Awaiting attorney review · ' + review.item.slice(0,8)),make('h3','Intake summary'));
+    box.append(make('small',sampleMode?'Sample review · Prewritten':('Awaiting attorney review · ' + review.item.slice(0,8))),make('h3','Intake summary'));
     for (const ref of review.summary) {
       const row = make('div');
       row.className = 'intake-citation';
@@ -171,7 +185,7 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
     const queue = key === 'queue';
     const evidence = key === 'evidence';
     const cases = key === 'cases';
-    info.append(make('small',hosted?'Synthetic intake · No delivery':'Local fixture · SQLite · No delivery'),
+    info.append(make('small',sampleMode?'Fictional walkthrough · No account or live records':hosted?'Synthetic intake · No delivery':'Local fixture · SQLite · No delivery'),
       make('strong',record?.denied?'Signed in · Access denied for this matter':!active ? 'Sign in to review the synthetic intake' :
         queue && !queued ? 'No drafts awaiting review' :
         queue ? 'DEMO-01 · Intake follow-up · Unsent' :
@@ -190,7 +204,7 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
         ['queue','/queue','Human Review Queue']
       ]) {
         const item = make('a',label);
-        item.href = path;
+        item.href = sampleMode ? path+'?sample=1' : path;
         if (step === key) item.setAttribute('aria-current','page');
         item.onclick = event => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -201,7 +215,9 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
       }
       strip.append(button(cases ? 'Open DEMO-01 intake' :
         evidence ? 'View inquiry sources' : queue ? queued ? 'Review follow-up' : 'Go to Client Intake' : 'Open message',
-      ()=>cases ? go('/intake') : evidence ? showSources() : show(queue),true),button('Sign out',logout),nav);
+      ()=>cases ? go('/intake') : evidence ? showSources() : show(queue),true));
+      if(!sampleMode)strip.append(button('Sign out',logout));
+      strip.append(nav);
     }
     return strip;
   }
