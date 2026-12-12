@@ -20,6 +20,20 @@ test('walk through the isolated HTTP Morales demo', async t => {
   assert.match(html,/href="\/evidence\/EX-03\/page\/2"/);
   assert.match(html,/Ask the Workbench/);
   assert.match(html,/Authority search not available/);
+  assert.match(html,/Redaction required: ER billing summary, page 2/);
+  assert.match(html,/Preserved original \(read-only\)/);
+  assert.match(html,/Separate redacted copy/);
+  assert.match(html,/href="#redaction-review"/);
+  assert.match(html,/href="#draft-review"/);
+  const icons = [...html.matchAll(/src="(\/assets\/icon-[^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(icons).size, 7);
+  for (const path of icons) {
+    const asset = await call(path);
+    assert.equal(asset.status, 200);
+    assert.equal(asset.headers.get('content-type'), 'image/svg+xml');
+    assert.match(await asset.text(), /<svg/);
+  }
+
   assert.equal((await call('/evidence/EX-03/page/2')).status,403);
   assert.equal((await call('/actions/prepare','POST')).status,303);
   assert.equal((await call('/actions/approve','POST')).status,403);
