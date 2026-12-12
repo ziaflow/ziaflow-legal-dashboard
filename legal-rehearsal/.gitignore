@@ -1,0 +1,6 @@
+dist/
+render.cjs
+.venv/
+.vercel/
+.env*
+__pycache__/

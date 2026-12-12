@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "@fontsource/source-sans-3": "^5.3.2",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.27.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "name": "ziaflow-legal-figma-preview",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/build.jsx --bundle --platform=node --jsx=automatic --outfile=render.cjs && node render.cjs && tailwindcss -i src/input.css -o dist/design.css --minify && python make_connected.py",
+    "test": "node --test test.mjs",
+    "start": "node preview/server.mjs",
+    "test:browser": "node --test walkthrough.mjs",
+    "test:routes": "node routes-test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

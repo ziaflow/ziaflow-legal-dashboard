@@ -1,0 +1,15 @@
+@import "tailwindcss" source(none);
+@source "./matter.jsx";
+@source "./evidence.jsx";
+@source "./queue.jsx";
+@font-face{font-family:Source_Serif_4;font-weight:600;src:url(/assets/serif600.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Source_Sans_3;font-weight:400;src:url(/assets/sans400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Source_Sans_3;font-weight:600;src:url(/assets/sans600.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Liberation_Serif;font-weight:400;src:url(/assets/liberation400.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Liberation_Serif;font-weight:700;src:url(/assets/liberation700.ttf) format('truetype');font-display:swap}
+body {background:#f4f2ee}
+.figma-frame{min-width:1280px}
+.preview-nav{display:flex;gap:.75rem 1.25rem;align-items:center;flex-wrap:wrap;padding:.5rem 1rem;background:#fcfbfa;border-bottom:1px solid #d4d0ca;color:#142836;font:600 .8rem/1.4 system-ui,sans-serif}
+.preview-nav a {text-decoration:underline;text-underline-offset:.16em}
+.preview-nav span{color:#505963;margin-left:auto}
+.preview-nav a:focus-visible,.figma-frame a[href]:focus-visible{outline:2px solid #84532d;outline-offset:3px}

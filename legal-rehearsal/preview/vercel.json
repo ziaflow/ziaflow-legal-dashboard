@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/","destination":"/api/router?view=home"},{"source":"/evidence.html","destination":"/api/router?view=evidence"},{"source":"/review.html","destination":"/api/router?view=queue"},{"source":"/design.css","destination":"/api/router?view=css"},{"source":"/assets/:file","destination":"/api/router?view=asset&file=:file"}]}
