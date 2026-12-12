@@ -1,0 +1,175 @@
+const hosted = document.body.hasAttribute('data-hosted-intake');
+const root = hosted ? '/pilot-intake/' : '/local-intake/';
+const style = document.createElement('link');
+style.rel = 'stylesheet';
+style.href = root+'intake.css';
+document.head.append(style);
+
+export function intakeTools({open, button, go, make, panel, notice, refresh, rename}) {
+  let active = false;
+  rename(4796, hosted?'Open inquiry':'Open sample');
+  rename(7125, 'DEMO-01 · Intake follow-up');
+  rename(7123, hosted?'Unsent only':'Local only');
+  rename(7130, 'Review only');
+
+  async function request(path, data) {
+    const response = await fetch(root + path, data === undefined ? {} : {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+    });
+    if (response.status===403) {
+      active=false;
+      return {denied:true};
+    }
+    if (response.status===401 || (!hosted && response.status===404)) {
+      active = false;
+      return null;
+    }
+    if (!response.ok) throw Error('Intake unavailable. Try again from Client Intake.');
+    return response.json();
+  }
+
+  function login() {
+    const box = open(hosted?'Reviewer sign-in':'Local reviewer sign-in');
+    const form = make('form');
+    const email=make('input');
+    if (hosted) {
+      email.type='email';
+      email.id='reviewer-email';
+      email.autocomplete='username';
+      email.required=true;
+      const address=make('label','Email');
+      address.htmlFor=email.id;
+      form.append(address,email);
+    }
+    const input = make('input');
+    input.type = 'password';
+    input.required = true;
+    input.autocomplete = 'off';
+    input.id = 'local-password';
+    const label = make('label',hosted?'Password':'Disposable local password');
+    label.htmlFor = input.id;
+    const error = make('p');
+    error.setAttribute('role','alert');
+    const submit = make('button','Sign in');
+    submit.className = 'primary';
+    form.append(label,input,submit,error);
+    box.append(make('p',hosted?'Sign in with a Zia Legal demo account. Use synthetic data only.':'Fixture account “reviewer” · Local SQLite only. Never enter a real account password.'),form);
+    (hosted?email:input).focus();
+    form.onsubmit = async event => {
+      event.preventDefault();
+      submit.disabled = true;
+      try {
+        const result = await request('login',hosted?{email:email.value.trim(),password:input.value}:{name:'reviewer',password:input.value});
+        if (!result || result.denied) {
+          error.textContent = hosted?'Sign-in failed. Check your demo credentials.':'Local sign-in failed. Check the disposable password.';
+          return;
+        }
+        panel.close();
+        await refresh();
+      } catch {
+        error.textContent='Sign-in is unavailable. Try again later.';
+      } finally {
+        input.value = '';
+        submit.disabled = false;
+      }
+    };
+  }
+
+  async function logout() {
+    await request('logout',{});
+    active = false;
+    panel.close();
+    panel.querySelector('section').replaceChildren();
+    await refresh();
+  }
+
+  async function source(ref, queue) {
+    const result = await request('source/' + ref.id);
+    if (!result || result.denied) {
+      panel.close();
+      await refresh();
+      return notice('Source unavailable. Check your reviewer access.');
+    }
+    const box = open(result.title);
+    const excerpt = make('blockquote',result.content);
+    excerpt.className = 'intake-text';
+    box.append(excerpt,button(queue ? 'Back to review' : 'Back to inquiry',()=>show(queue)));
+  }
+
+  async function show(queue) {
+    if (!active) return login();
+    const record = await request('inquiry');
+    if (!record || record.denied) {
+      await refresh();
+      return login();
+    }
+    const {review, sources} = record;
+    if (queue && !review) return go('/intake');
+    if (!queue) {
+      const message = await request('source/message');
+      if (!message || message.denied) return login();
+      const box = open(record.subject);
+      const body = make('blockquote',message.content);
+      body.className = 'intake-text';
+      box.append(make('strong',record.id + ' · ' + message.title),body,make('h3','Two synthetic attachments'));
+      for (const ref of sources.filter(s=>s.id !== 'message')) box.append(button(ref.title,()=>source(ref,false)));
+      box.append(make('p','The sample uses a prewritten summary and follow-up. A possible matter match still needs attorney review. Nothing will be sent.'));
+      if (review) box.append(button('View in Human Review Queue',()=>go('/queue'),true));
+      else box.append(button('Prepare for attorney review',async event=>{
+        const prepare = event.currentTarget;
+        prepare.disabled = true;
+        try {
+          const saved = await request('prepare',{});
+          if (!saved || saved.denied) return login();
+          go('/queue');
+        } finally {
+          prepare.disabled = false;
+        }
+      },true));
+      return;
+    }
+    const box = open(record.id + ' · Intake follow-up');
+    box.append(make('small','Awaiting attorney review · ' + review.item.slice(0,8)),make('h3','Intake summary'));
+    for (const ref of review.summary) {
+      const row = make('div');
+      row.className = 'intake-citation';
+      row.append(make('span',ref.fact),button(ref.title,()=>source(ref,true)));
+      box.append(row);
+    }
+    const draft = make('blockquote',review.draft);
+    draft.className = 'intake-text';
+    box.append(make('h3','Follow-up · Unsent'),draft,
+      make('small','Potential matter match unresolved · Sending disabled'),
+      make('p'),button('Return to Client Intake',()=>go('/intake')));
+  }
+
+  async function bar(key) {
+    let record;
+    try {
+      record = await request('inquiry');
+    } catch {
+      notice(hosted?'Could not load the inquiry. Reload to try again.':'Could not load the local inquiry. Check the loopback server and reload.');
+    }
+    active = Boolean(record && !record.denied);
+    const queued = Boolean(record?.review);
+    rename(7121, !active ? 'Sign in' : queued ? 'Unsent' : 'Not queued');
+    rename(7132, queued ? '3 sources · Review pending' : hosted?'Synthetic sample':'Local sample');
+    const strip = make('section');
+    strip.className = 'intake-strip';
+    strip.setAttribute('aria-label','Synthetic intake');
+    const info = make('div');
+    const queue = key === 'queue';
+    info.append(make('small',hosted?'Synthetic intake · No delivery':'Local fixture · SQLite · No delivery'),
+      make('strong',record?.denied?'Signed in · Access denied for this matter':!active ? 'Sign in to review fictional inquiries' :
+        queue && !queued ? 'No drafts awaiting review' :
+        queue ? 'DEMO-01 · Intake follow-up · Unsent' : 'DEMO-01 · ' + record.subject));
+    strip.append(info);
+    if (record?.denied) strip.append(button('Sign out',logout));
+    else if (!active) strip.append(button('Sign in as reviewer',login,true));
+    else strip.append(button(queue ? queued ? 'Review follow-up' : 'Go to Client Intake' : 'Open message',
+      ()=>show(queue),true),button('Sign out',logout));
+    return strip;
+  }
+
+  return {bar,show};
+}

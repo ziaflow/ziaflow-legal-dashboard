@@ -92,6 +92,14 @@ function go(path){
   panel.close();window.scrollTo(0,0);render();
 }
 const review=reviewTools({open,button,notice,go,refresh:()=>render(false)});
+const production=document.body.hasAttribute('data-production');
+const hosted=document.body.hasAttribute('data-hosted-intake');
+const intake=hosted||document.body.hasAttribute('data-local-intake')
+  ? (await import(hosted?'/pilot-intake/client.js':'/local-intake/client.js')).intakeTools({
+      open,button,go,make,panel,notice,refresh:()=>render(false),
+      rename:(id,text)=>caption(byId(id),text)
+    })
+  : null;
 function fixturePath(f){return f===fixtures[0]?'/matter':'/matter?case='+f.id}
 function link(text,path){
   const a=make('a',text);a.href=path;
@@ -171,6 +179,8 @@ function action(n){
   if(policies.includes(id)||tasks.includes(id))return e=>toggle(id,e.currentTarget);
   if(tabs.some(g=>g.includes(id)))return ()=>chooseTab(id);
   if(id===1068)return ()=>{sessionStorage.setItem('pilotDemoPolicies',JSON.stringify(policyDraft));notice('Saved simulated preferences in this tab. Review safeguards remain active.')};
+  if(production&&[6584,7022,6586,7024,6652,6601,6657,7103,6788,7085,6773,8453].includes(id))
+    return ()=>notice('Medical Specials is a separate preview rehearsal. Open the intake follow-up here.');
   if([6584,7022].includes(id))return ()=>review.change('paralegal');
   if([6586,7024].includes(id))return ()=>review.change('attorney');
   if(id===6652)return ()=>review.change('prepare');
@@ -184,6 +194,7 @@ function action(n){
   };
   if(id===7026)return ()=>open('Review policy').append(make('p','Only the simulated supervising attorney can approve a prepared revision for internal preview. Changing the draft invalidates that approval.'));
   if(id===7088||id===7083)return ()=>notice('Pending · I-10 Liability & Fault Chronology');
+  if(intake&&[4793,7118].includes(id))return ()=>intake.show(id===7118);
   if(id===7118)return ()=>unavailable('Conflict & Intake Triage Memo');
   if(name.startsWith(searchHint)&&n.name==='Input')return findScreen;
   if(data.missing.includes(name)&&n.name==='Link')return ()=>unavailable(name);
@@ -290,7 +301,7 @@ function compact(screen){
     }
     return box;
   }
-  if(['matter','queue','evidence'].includes(screen.key))box.append(button('Review Medical Specials',review.medical,true));
+  if(!production&&['matter','queue','evidence'].includes(screen.key))box.append(button('Review Medical Specials',review.medical,true));
   if(screen.key==='home'){
     const directory=make('section');
     directory.setAttribute('aria-label','System Modules');
@@ -354,9 +365,12 @@ async function render(reset=true){
   selected=current.key==='matter'&&id?fixtures.slice(1).find(f=>String(f.id)===id):null;
   document.title=current.name+' · ZiaFlow Legal';
   if(reset)filters={};
+  const strip=intake&&['intake','queue'].includes(current.key)?await intake.bar(current.key):null;
+  if(renderSerial!==renderId)return;
   app.replaceChildren(mobile.matches?compact(current):desktop(current));
+  if(strip)app.prepend(strip);
   if(!selected&&['matter','queue','evidence'].includes(current.key)){
-    try{await review.load();syncReview()}catch(err){notice(err.message)}
+    try{if(!production){await review.load();syncReview()}}catch(err){notice(err.message)}
   }
   if(renderSerial===renderId)app.dataset.ready=current.id;
 }
