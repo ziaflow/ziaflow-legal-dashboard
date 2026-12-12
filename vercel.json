@@ -1,0 +1,20 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "installCommand": "",
+  "functions": {
+    "api/pilot.js": {
+      "includeFiles": "{index.html,pilot/**,legal-rehearsal/assets/*.{ttf,woff2}}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/pilot"
+    },
+    {
+      "source": "/:route*",
+      "destination": "/api/pilot?route=:route*"
+    }
+  ]
+}

@@ -1,40 +1,36 @@
-import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
-import { dirname, resolve, sep, extname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {createServer} from 'node:http';
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import rehearsal from './legal-rehearsal/preview/server.mjs';
 
-const root = dirname(fileURLToPath(import.meta.url));
-const port = Number(process.env.PORT || 4180);
-const types = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  '.txt': 'text/plain; charset=utf-8',
-  '.md': 'text/markdown; charset=utf-8',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon'
-};
-
-createServer(async (req, res) => {
-  try {
-    const url = new URL(req.url, 'http://localhost');
-    let path = decodeURIComponent(url.pathname);
-    if (path === '/') path = '/index.html';
-    const file = resolve(root, `.${path}`);
-    if (!file.startsWith(root + sep)) throw new Error('Forbidden');
-    const info = await stat(file);
-    if (info.isDirectory()) throw new Error('Not found');
-    const body = await readFile(file);
-    const type = types[extname(file).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
-    res.end(body);
-  } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Not found');
+const read = path => readFileSync(new URL(path,import.meta.url));
+const screens = read('./pilot/screens.json');
+const pages = new Set(JSON.parse(screens).screens.map(s=>s.path));
+const files = new Map([['/pilot/screens.json',['application/json',screens]]]);
+for (const [file,type] of Object.entries({'ui.css':'text/css','app.js':'text/javascript','review.js':'text/javascript','court.png':'image/png'})) {
+  files.set('/pilot/'+file,[type,read('./pilot/'+file)]);
+}
+for (const name of ['liberation400.ttf','liberation700.ttf','sans400.woff2','sans600.woff2','serif600.woff2']) {
+  files.set('/fonts/'+name,['font/'+name.split('.')[1],read('./legal-rehearsal/assets/'+name)]);
+}
+const shell=read('./index.html');
+export default function handler(req,res) {
+  const url = new URL(req.url,'http://localhost'), path=url.pathname;
+  res.setHeader('X-Robots-Tag','noindex, nofollow');
+  res.setHeader('Cache-Control','private, no-store');
+  res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('Referrer-Policy','same-origin');
+  res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
+  if(process.env.VERCEL_ENV==='production'){res.writeHead(503);return res.end('Preview only');}
+  if(path.startsWith('/simulation/')) {
+    const operation=path.slice('/simulation'.length);
+    if (/^\/(?:review\.html|evidence\/EX-03\/page\/2|preview|actions\/(?:attorney|paralegal|prepare|approveq|editq|reset))$/.test(operation))
+      return rehearsal(req,res,operation);
   }
-}).listen(port, '127.0.0.1', () => console.log(`ZiaFlow Legal Dashboard: http://127.0.0.1:${port}`));
+  if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end();}
+  const file=pages.has(path)?['text/html',shell]:files.get(path);
+  if(!file){res.writeHead(404);return res.end('Unavailable');}
+  res.writeHead(200,{'Content-Type':file[0]});res.end(file[1]);
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)
+  createServer(handler).listen(Number(process.env.PORT||4180),'127.0.0.1',()=>console.log('Legal Pilot ready on loopback'));
