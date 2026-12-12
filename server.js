@@ -3,6 +3,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { dirname, resolve, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import packetHandler from './morales-demo/server.mjs';
+
 const root = dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 4180);
 const types = {
@@ -20,10 +22,15 @@ const types = {
   '.ico': 'image/x-icon'
 };
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     let path = decodeURIComponent(url.pathname);
+    if (['/cases','/matter','/preview'].includes(path) || /^\/(actions|evidence)\//.test(path) || /^\/assets\/icon-/.test(path)) {
+      return packetHandler(req, res, path);
+    }
+    if (!['/','/index.html','/app.js','/styles.css','/data.js','/favicon.png'].includes(path) &&
+        !['Legal brief.docx','Motion and supporting memorandum.docx','Proposed order and service certificate.docx'].some(name => path === '/assets/templates/' + name)) throw new Error('Not found');
     if (path === '/') path = '/index.html';
     const file = resolve(root, `.${path}`);
     if (!file.startsWith(root + sep)) throw new Error('Forbidden');
@@ -37,4 +44,4 @@ createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not found');
   }
-}).listen(port, '127.0.0.1', () => console.log(`ZiaFlow Legal Dashboard: http://127.0.0.1:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`ZiaFlow Legal Dashboard: http://127.0.0.1:${server.address().port}`));
