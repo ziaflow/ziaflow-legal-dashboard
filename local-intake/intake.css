@@ -18,3 +18,8 @@
 @media(max-width:760px){.intake-strip{padding:14px 16px}.intake-strip div{flex-basis:100%}}
 #panel form:has(#reviewer-email){display:grid;gap:10px}
 #panel form:has(#reviewer-email) input{padding:10px;border:1px solid #c9c4ba;border-radius:6px;min-width:0}
+
+.intake-strip nav{display:flex;flex-basis:100%;flex-wrap:wrap;gap:4px 12px}
+.intake-strip nav a{display:inline-block;padding:5px 2px;color:#754720;text-decoration:underline}
+.intake-strip nav a[aria-current=page]{font-weight:700;text-decoration:none}
+.intake-strip nav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}

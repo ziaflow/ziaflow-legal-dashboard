@@ -365,7 +365,7 @@ async function render(reset=true){
   selected=current.key==='matter'&&id?fixtures.slice(1).find(f=>String(f.id)===id):null;
   document.title=current.name+' · ZiaFlow Legal';
   if(reset)filters={};
-  const strip=intake&&['intake','queue'].includes(current.key)?await intake.bar(current.key):null;
+  const strip=intake&&['cases','intake','evidence','queue'].includes(current.key)?await intake.bar(current.key):null;
   if(renderSerial!==renderId)return;
   app.replaceChildren(mobile.matches?compact(current):desktop(current));
   if(strip)app.prepend(strip);
