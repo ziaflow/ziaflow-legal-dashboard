@@ -172,3 +172,6 @@ textarea { min-height: 90px; resize: vertical; }
 @media (max-width: 480px) {
   .metrics { grid-template-columns: 1fr; }
 }
+
+.pilot-links { display:flex; gap:1rem; flex-wrap:wrap; padding:1rem; background:var(--ivory); }
+.pilot-links a { color:#674621; text-underline-offset:.2em; }

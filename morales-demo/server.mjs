@@ -23,6 +23,7 @@ const version = s => createHash('sha256').update(JSON.stringify({
   draft: drafts[(s.rev - 1) % drafts.length],
   exhibits: ids.map(id => [id, fixtures[id].revision, fixtures[id].content]),
   original: ['EX-03', 1],
+  prepared: s.prepared,
 })).digest('hex');
 const fresh = () => ({ role: 'paralegal', rev: 1, prepared: false, approved: null, expires: Date.now() + 30 * 60_000 });
 const approved = s => s.prepared && s.approved === version(s);
@@ -66,8 +67,8 @@ function send(res, status, body = '', headers = {}) {
 }
 
 const target = (view, localPath) => remote ? '/api/router?view='+view : localPath;
-const form = (verb, label, disabled = false) =>
-  '<form method="post" action="'+target(verb, '/actions/'+verb)+'"><button'+(disabled ? ' disabled' : '')+'>'+label+'</button></form>';
+const form = (verb, label, disabled = false, revision = '') =>
+  '<form method="post" action="'+target(verb, '/actions/'+verb)+(revision ? (remote ? '&amp;' : '?')+'version='+revision : '')+'"><button'+(disabled ? ' disabled' : '')+'>'+label+'</button></form>';
 const css = `
 :root{color:#242327;background:#f6f4f1;font:16px/1.55 system-ui,sans-serif;--accent:#8b243b}
 *{box-sizing:border-box}body{margin:0}header{background:#27232a;color:white;padding:1rem clamp(1rem,5vw,4rem)}
@@ -124,11 +125,11 @@ function home(s) {
   const next = !s.prepared ? 'Blocked by EX-03, page 2. Prepare a redacted copy before attorney review.'
     : isApproved ? 'Approval is tied to this draft revision and these exact exhibit versions.'
     : 'The prepared copy is ready. An attorney must approve this draft revision before preview.';
-  const originalLink = target('original','/evidence/EX-03/page/2');
+  const originalLink = target('original','/evidence/EX-03/page/2') + (remote ? '&amp;' : '?') + 'version=1';
   return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<title>Morales Matter Detail | ZiaFlow Legal Pilot</title><style>'+css+matterCSS+'</style><body class="matter">'+
     '<div class="shell"><aside class="rail"><div class="brand">'+icon('brand')+'<strong>ZiaFlow</strong><b>Legal</b></div>'+
-    '<nav aria-label="Demo workspace"><small>WORKSPACE</small><a href="/" aria-current="page">Cases &amp; Matters</a>'+
+    '<nav aria-label="Demo workspace"><small>WORKSPACE</small><a href="'+target('cases','/cases')+'" aria-current="page">Cases &amp; Matters</a>'+
     '<a href="#linked-exhibits">Evidence &amp; Exhibits</a><a href="#review-queue">Human Review Queue</a></nav></aside>'+
     '<div><header class="crumb"><strong>Cases &amp; Matters / Morales</strong><p class="quiet">Fictional matter · Prototype · Role controls are simulated</p></header>'+
     '<main><div class="heading"><div><span class="badge demo">Synthetic demo</span> <span class="badge'+(isApproved?' good':'')+'">'+status+'</span>'+
@@ -147,20 +148,20 @@ function home(s) {
     '<div class="workgrid"><article class="card"><span class="eyebrow">Preserved original (read-only)</span><h3>EX-03 · ER billing summary</h3>'+
     '<p class="quiet">Page 2 flagged · Original untouched</p><p class="note">Original access is restricted to the simulated attorney. The original never enters the packet preview.</p></article>'+
     '<article class="card"><span class="eyebrow">Separate redacted copy</span><h3>EX-03-RED · Prepared billing summary</h3>'+
-    '<p class="quiet">Separate from preserved original EX-03</p><p>'+(s.prepared?'The prewritten demo copy is ready for review.':'Prepare the prewritten demo copy to move to attorney review.')+'</p></article></div>'+
+    '<p class="quiet">Separate from preserved original EX-03</p><p>'+(s.prepared?'EX-03-RED v1 · '+esc(fixtures['EX-03-RED'].content):'Prepare the prewritten demo copy to move to attorney review.')+'</p></article></div>'+
     '<p class="quiet">'+(attorney?'Attorney: review the exact draft and exhibit versions before approving.':'Paralegal: prepare the separate demo copy. Only the simulated attorney can approve.')+'</p>'+
-    '<div class="actions">'+form('prepare',icon('36')+' Prepare redacted copy',s.prepared)+form('approve',icon('37')+' Approve exact version',!s.prepared||!attorney||isApproved)+
+    '<div class="actions">'+form('prepare',icon('36')+' Prepare redacted copy',s.prepared)+form('approve',icon('37')+' Approve exact version',!s.prepared||!attorney||isApproved,version(s))+
     (isApproved&&attorney?actionLink(target('preview','/preview'),'Preview internal packet',null,true):'')+'</div></section></section>'+
     '<div class="footgrid"><section id="linked-exhibits" class="card"><h2>Linked exhibits</h2><ul class="exhibits"><li>EX-01 · Incident summary</li><li>EX-02 · Delivery receipt</li>'+
     '<li><a href="'+originalLink+'">EX-03 · Restricted original, page 2</a></li><li>EX-03-RED · '+(s.prepared?'Separate demo copy prepared':'Not prepared')+'</li></ul></section>'+
     '<section id="draft-review" class="card"><h2>Linked draft · Revision '+s.rev+'</h2><h3>Medical Specials &amp; Damages Summary</h3>'+
-    '<blockquote>'+esc(drafts[(s.rev-1)%drafts.length])+'</blockquote>'+form('edit','Simulate a draft edit')+'</section></div>'+
+    '<blockquote>'+esc(drafts[(s.rev-1)%drafts.length])+'</blockquote>'+actionLink(originalLink,'Draft citation: EX-03 v1, page 2, lines 1–2')+form('edit','Simulate a draft edit')+form('reset','Reset to seed fixture')+'</section></div>'+
     '<section class="footgrid"><details class="card"><summary>Ask the Workbench</summary><p>Authority search not available.</p></details></section>'+
     '</main></div></div></body></html>';
 }
 
 function notice(title, message) {
-  return page(title, '<h1>'+esc(title)+'</h1><p>'+esc(message)+'</p><p><a href="/">Back to Matter Detail</a></p>');
+  return page(title, '<h1>'+esc(title)+'</h1><p>'+esc(message)+'</p><p><a href="'+target('home','/matter')+'">Back to Matter Detail</a></p>');
 }
 
 function postIsSameOrigin(req) {
@@ -174,8 +175,8 @@ function postIsSameOrigin(req) {
 
 const views = new Map([
   ...Array.from(iconPaths.keys(), id => ['icon-'+id, '/assets/icon-'+id+'.svg']),
-  ['home', '/'], ['original', '/evidence/EX-03/page/2'], ['preview', '/preview'],
-  ...['paralegal','attorney','edit','prepare','approve'].map(action => [action,'/actions/'+action]),
+  ['cases', '/cases'], ['home', '/matter'], ['original', '/evidence/EX-03/page/2'], ['preview', '/preview'],
+  ...['paralegal','attorney','edit','prepare','approve','reset'].map(action => [action,'/actions/'+action]),
 ]);
 
 export default function handler(req, res, routeHint) {
@@ -186,18 +187,23 @@ export default function handler(req, res, routeHint) {
     : typeof view === 'string' ? views.get(view) ?? '/not-found'
     : url.pathname === '/api/router' || url.pathname === '/api/router.mjs' ? '/'
     : url.pathname;
+  if (path === '/evidence/EX-03/page/2' && url.searchParams.has('version') && url.searchParams.get('version') !== '1')
+    return send(res,404,notice('Unknown source version','Open the citation from the current draft.'));
   const assetId = req.method === 'GET' ? /^\/assets\/icon-(brand|3[2-7])\.svg$/.exec(path)?.[1] : null;
   if (assetId && iconPaths.has(assetId)) {
     return send(res, 200, readFileSync(iconPaths.get(assetId)), { 'Content-Type': 'image/svg+xml' });
   }
+  if (req.method === 'GET' && path === '/cases') {
+    return send(res, 200, page('Cases & Matters','<h1>Cases &amp; Matters</h1><p>Synthetic matters</p><a href="'+target('home','/matter')+'">Morales v. Copper State Freight LLC</a>'));
+  }
   let s = load(req);
-  if (req.method === 'GET' && path === '/') {
+  if (req.method === 'GET' && (path === '/' || path === '/matter')) {
     if (!s) { s = fresh(); save(res, s); }
     return send(res, 200, home(s));
   }
   if (req.method === 'GET' && path === '/evidence/EX-03/page/2') {
     if (s?.role !== 'attorney') return send(res, 403, notice('Evidence access restricted','Use the simulated attorney role to inspect the original exhibit.'));
-    return send(res, 200, page('EX-03 page 2','<span class="eyebrow">Restricted original · Fictional exhibit</span><h1>EX-03 · Page 2</h1><section class="card"><h2>Billing summary</h2><p>This fictional page represents a billing summary. An assessment is recorded. The original is excluded from the internal packet.</p></section><p><a href="/">Back to Matter Detail</a></p>'));
+    return send(res, 200, page('EX-03 page 2','<span class="eyebrow">Restricted original · Fictional exhibit</span><h1>EX-03 · Page 2</h1><section class="card"><h2>Billing summary</h2><p>Fixture v1 · Page 2, lines 1–2</p><p>1. This fictional page represents a billing summary.<br>2. An assessment is recorded. The original is excluded from the internal packet.</p></section><p><a href="'+target('home','/matter')+'">Back to Matter Detail</a></p>'));
   }
   if (req.method === 'GET' && path === '/preview') {
     if (s?.role !== 'attorney') return send(res, 403, notice('Preview access restricted','Use the simulated attorney role to view an approved packet.'));
@@ -206,21 +212,23 @@ export default function handler(req, res, routeHint) {
       const f = fixtures[id];
       return '<li><strong>'+id+' · '+esc(f.title)+'</strong> (revision '+f.revision+')<p>'+esc(f.content)+'</p></li>';
     }).join('');
-    return send(res, 200, page('Internal packet preview','<p class="watermark">INTERNAL DEMO · NOT FOR FILING OR SENDING</p><h1>Internal packet preview</h1><p>Draft revision '+s.rev+' · Simulated attorney approval</p><blockquote>'+esc(drafts[(s.rev - 1) % drafts.length])+'</blockquote><h2>Approved exhibits</h2><ul>'+content+'</ul><p><a href="/">Back to Matter Detail</a></p>'));
+    return send(res, 200, page('Internal packet preview','<p class="watermark">INTERNAL DEMO — NOT FOR FILING</p><h1>Internal packet preview</h1><p>Draft revision '+s.rev+' · Demo supervising attorney · Manifest '+version(s)+'</p><blockquote>'+esc(drafts[(s.rev - 1) % drafts.length])+'</blockquote><h2>Approved exhibits</h2><ul>'+content+'</ul><p><a href="'+target('home','/matter')+'">Back to Matter Detail</a></p>'));
   }
   if (req.method !== 'POST' || !path.startsWith('/actions/')) return send(res, 404, notice('Not found','That action or document is not part of the demo.'));
   if (!postIsSameOrigin(req) || !s) return send(res, 403, notice('Session unavailable','Open Matter Detail and start a new demo session.'));
   const action = path.slice('/actions/'.length);
   if (roles.has(action)) s.role = action;
+  else if (action === 'reset') s = fresh();
   else if (action === 'edit') { if (s.rev >= 99999) return send(res,409,notice('Session complete','Start a new demo session.')); s.rev += 1; s.approved = null; }
   else if (action === 'prepare') { if (!s.prepared) { s.prepared = true; s.approved = null; } }
   else if (action === 'approve') {
     if (s.role !== 'attorney') return send(res,403,notice('Approval denied','Only the simulated attorney can approve this packet.'));
     if (!s.prepared) return send(res,409,notice('Approval blocked','Prepare the redacted copy first.'));
+    if (url.searchParams.get('version') !== version(s)) return send(res,409,notice('Approval blocked','Reopen this draft and review the current manifest.'));
     s.approved = version(s);
   } else return send(res,404,notice('Not found','That action is not part of the demo.'));
   save(res, s);
-  return send(res,303,'',{ Location: '/' });
+  return send(res,303,'',{ Location: target('home','/matter') });
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const server = createServer(handler);
