@@ -100,9 +100,12 @@ const hosted=document.body.hasAttribute('data-hosted-intake');
 const sampleMode=document.body.hasAttribute('data-sample-intake');
 const sampleSearch='Find in sample records';
 if(sampleMode){
-  for(const [id,text] of [[6160,'DEMO-01 · Fictional intake'],[6162,'Awaiting matter match'],[6174,'Intake'],[6177,'—'],[6179,'Open message and documents'],[6182,'Sample'],[6185,'Open sample']]){
+  for(const [id,text] of [[6160,'DEMO-01 · Fictional intake'],[6162,'Awaiting matter match'],[6174,'Intake'],[6177,'—'],[6179,'Open message and documents'],[6182,'Sample']]){
     caption(byId(id),text);
   }
+  const sampleAction=byId(6185);
+  sampleAction.text='Open\nsample';
+  sampleAction.lines[1]=[...sampleAction.lines[1].slice(0,2),'sample'];
   for(const {frame} of data.screens) {
     const hint=walk(frame).find(n=>n.text===searchHint);
     if(hint)caption(hint,sampleSearch);
