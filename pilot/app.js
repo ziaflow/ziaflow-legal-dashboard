@@ -9,6 +9,58 @@ const strings=n=>walk(n).filter(x=>x.text).map(x=>x.text.replace(/\s+/g,' ').tri
 const label=n=>strings(n).join(' ');
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;return el};
 const byId=id=>nodes.get('5:'+id);
+// Keep the source frames intact on disk. Only the demo navigation is curated.
+const modules=['/cases','/evidence','/queue','/research','/intake'].map(path=>byPath.get(path));
+const menuScreens=[byPath.get('/'),...modules];
+const menuName=s=>s.key==='home'?'Home':s.name;
+const searchHint='Search demo modules and matters...';
+function caption(node,text){
+  node.text=text;
+  node.lines=[[0,node.lines[0][1],text]];
+}
+for(const screen of data.screens){
+  const aside=screen.frame.children.find(n=>n.name.startsWith('Aside'));
+  const nav=walk(aside).find(n=>n.name==='Nav');
+  const links=walk(nav).filter(n=>n.name==='Link');
+  // The active row has no prototype target. Keep its authored highlight and icon.
+  nav.children=menuScreens.map((s,index)=>{
+    const row=links.find(n=>label(n)===menuName(s));
+    row.box[0]=8;
+    row.box[1]=16+index*38;
+    row.menuPath=s.path;
+    return row;
+  });
+  nav.demoMenu=true;
+  const hint=walk(screen.frame).find(n=>n.text?.startsWith('Search matters, files'));
+  caption(hint,searchHint);
+}
+
+// Reuse the Welcome cards, moving the review card into the vacant third column.
+const directory=byId(1653);
+const cards=directory.children.filter(card=>walk(card).some(n=>modules.includes(byFrame.get(n.to))));
+cards.forEach((card,index)=>{
+  const list=card.children[1];
+  list.children=list.children.filter(n=>modules.includes(byFrame.get(n.to)));
+  list.box[1]=62;
+  list.children.forEach((row,i)=>row.box[1]=38*i);
+  card.box=[directory.children[index].box[0],0,card.box[2],152];
+  delete card.ink; // The original vector border is sized for the unfiltered grid.
+  card.style.border='1px solid #d4d0ca';
+});
+directory.children=cards;
+directory.box[3]=152;
+const removedHeight=byId(1641).box[3]-directory.box[1]-directory.box[3];
+for(const id of [1333,1341,1515,1516,1517,1641])byId(id).box[3]-=removedHeight;
+for(const id of [1334,1506])byId(id).box[1]-=removedHeight;
+byId(1642).children=byId(1642).children.filter(n=>n.id!=='5:1648');
+byId(1553).children=byId(1553).children.filter(n=>n.id!=='5:1556');
+caption(byId(1555),'Simulated activity · No live audit log');
+caption(byId(1647),'Explore five modules with fictional data. No live services are connected.');
+caption(byId(1662),'Browse sample matters and fictional inquiries.');
+caption(byId(1697),'Inspect sample exhibits and illustrative citations.');
+caption(byId(1760),'Human review');
+caption(byId(1762),'Rehearse draft approval with simulated roles.');
+
 const fixtures=[6158,6186,6215,6244,6273,6302].map(id=>{
   const [title,docket,client,,owner,practice,stage,date,action,status]=strings(byId(id));
   return {id,title,docket,client,owner,practice,stage,date,action,status};
@@ -48,8 +100,8 @@ function link(text,path){
 }
 function findScreen(){
   const box=open('Search the pilot'),search=make('input'),results=make('div');
-  search.type='search';search.placeholder='Search screens and synthetic matters';
-  const entries=[...data.screens.map(s=>[s.name,s.path]),...fixtures.map(f=>[f.title,fixturePath(f)])];
+  search.type='search';search.placeholder='Search modules and synthetic matters';
+  const entries=[...menuScreens.map(s=>[s.key==='home'?'Welcome / Home':s.name,s.path]),...fixtures.map(f=>[f.title,fixturePath(f)])];
   search.oninput=()=>{
     const matches=entries.filter(([name])=>name.toLowerCase().includes(search.value.toLowerCase()));
     results.replaceChildren(...matches.map(([name,path])=>button(name,()=>go(path))));
@@ -67,11 +119,12 @@ function summary(f){
   return card;
 }
 const extraLinks=new Map(Object.entries({
-  1529:'/matter',1537:'/evidence',1545:'/queue',1593:'/matter',1605:'/queue',1617:'/evidence',1629:'/settings',
-  1794:'/settings',1802:'/integrations',5420:'/intake',5532:'/cases',5564:'/matter',5678:'/calendar',5767:'/queue',5790:'/queue',
+  1529:'/matter',1537:'/evidence',1545:'/queue',1593:'/matter',1605:'/queue',1617:'/evidence',
+  5420:'/intake',5532:'/cases',5564:'/matter',5767:'/queue',5790:'/queue',
   6160:'/matter',6745:'/evidence',6779:'/queue',6804:'/cases',7191:'/matter',7193:'/evidence',8375:'/queue'
 }).map(([k,v])=>['5:'+k,v]));
 function destination(n){
+  if(n.menuPath)return n.menuPath;
   if(n.to)return byFrame.get(n.to).path;
   if(extraLinks.has(n.id))return extraLinks.get(n.id);
   if(n.name==='Link'&&label(n)==='Open matter'){
@@ -132,13 +185,13 @@ function action(n){
   if(id===7026)return ()=>open('Review policy').append(make('p','Only the simulated supervising attorney can approve a prepared revision for internal preview. Changing the draft invalidates that approval.'));
   if(id===7088||id===7083)return ()=>notice('Pending · I-10 Liability & Fault Chronology');
   if(id===7118)return ()=>unavailable('Conflict & Intake Triage Memo');
-  if(name.startsWith('Search matters, files')&&n.name==='Input')return findScreen;
+  if(name.startsWith(searchHint)&&n.name==='Input')return findScreen;
   if(data.missing.includes(name)&&n.name==='Link')return ()=>unavailable(name);
   if(n.name.startsWith('Button')&&!n.name.includes(':shadow'))return ()=>unavailable(name==='3'?'Notifications':name||'Action unavailable');
 }
 function searchControl(n,el){
   const name=label(n);
-  if(n.name==='Input'&&/^(Filter|Search)/.test(name)&&!name.startsWith('Search matters,')){
+  if(n.name==='Input'&&/^(Filter|Search)/.test(name)&&!name.startsWith(searchHint)){
     const input=make('input');input.type='search';input.placeholder=' ';input.setAttribute('aria-label',name);
     input.oninput=()=>{filters.query=input.value;applyFilters()};el.append(input);
   }
@@ -189,6 +242,12 @@ function layer(n,interactive=true){
   const el=path?link('',path):click?button('',click):make(tag);
   el.className='layer';el.dataset.nodeId=n.id;
   if(n.to)el.dataset.target=n.to;
+  if(n.menuPath===current.path)el.setAttribute('aria-current','page');
+  if(n.demoMenu){
+    el.setAttribute('aria-label','Demo navigation');
+    const note=make('p','Fictional data only. Actions are simulated. Intake, research and external services are disconnected.');
+    note.className='demo-note';el.append(note);
+  }
   if(path||click)el.setAttribute('aria-label',label(n)||n.name);
   if(click&&(policies.includes(id)||tasks.includes(id))){
     el.setAttribute('role','checkbox');
@@ -221,8 +280,9 @@ function compact(screen){
   const box=make('div');box.className='compact';
   const menu=make('details'),nav=make('nav');
   menu.append(make('summary','☰   ZiaFlow  /  Legal'),nav);
-  for(const s of data.screens)nav.append(link(s.name,s.path));
-  box.append(menu,make('p','Fictional demo · Mobile adaptation'),make('h1',selected?.title||screen.name));
+  nav.setAttribute('aria-label','Demo navigation');
+  for(const s of menuScreens)nav.append(link(menuName(s),s.path));
+  box.append(menu,make('p','Fictional data · Simulated actions · No live services'),make('h1',selected?.title||screen.name));
   if(selected){box.append(summary(selected));return box}
   if(screen.key==='cases'){
     for(const f of fixtures){
@@ -231,8 +291,14 @@ function compact(screen){
     return box;
   }
   if(['matter','queue','evidence'].includes(screen.key))box.append(button('Review Medical Specials',review.medical,true));
-  if(screen.key==='home')for(const s of data.screens.filter(s=>s.key!=='home'))box.append(link(s.name,s.path));
+  if(screen.key==='home'){
+    const directory=make('section');
+    directory.setAttribute('aria-label','System Modules');
+    for(const s of modules)directory.append(link(s.name,s.path));
+    box.append(directory);
+  }
   function block(n){
+    if(n.id==='5:1641')return; // The five phone links replace the desktop directory.
     const path=destination(n),fn=action(n);
     if(path){box.append(link(label(n),path));return}
     if(fn&&n.name.startsWith('Button')){box.append(button(label(n)||n.name,fn,false,['5:6657','5:7227'].includes(n.id)));return}

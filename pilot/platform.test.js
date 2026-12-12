@@ -36,19 +36,30 @@ test('Linked screens, synthetic state and review controls',async t=>{
    await p.evaluate(()=>document.fonts.ready);
  }
  const graph=JSON.parse(readFileSync(new URL('./routes.json',import.meta.url)));
- let count=0;
- for(const s of screens){
+ const menu=['/','/cases','/evidence','/queue','/research','/intake'];
+ const visible=new Set([...menu,'/matter']);
+ const paths=locator=>locator.evaluateAll(els=>els.map(a=>a.pathname));
+ const nav=p.getByRole('navigation',{name:'Demo navigation'});
+ const checkMenu=async()=>{
+   assert.deepEqual(await paths(nav.locator('a')),menu);
+   for(const path of await paths(p.locator('#app a')))assert.ok(visible.has(path),path);
+ };
+ assert.equal(screens.length,16);
+ assert.equal(graph.prototype.edges.length,246);
+ const targets=process.env.CLICK_ALL?screens:screens.filter(s=>visible.has(s.path));
+ for(const s of targets){
    await visit(s);
+   await checkMenu();
    if(process.env.CAPTURE){
      mkdirSync(process.env.CAPTURE,{recursive:true});
      await p.screenshot({path:process.env.CAPTURE+'/'+s.key+'.png'});
    }
-   const edges=graph.prototype.edges.filter(e=>e.from===s.id);
+   const edges=graph.prototype.edges.filter(e=>e.from===s.id&&
+     visible.has(graph.screens.find(d=>d.prototypeTarget===e.to).appPath));
    const expected=edges.map(n=>[n.source,n.to,graph.screens.find(d=>d.prototypeTarget===n.to).appPath].join(' ')).sort();
    const actual=await p.locator('a[data-target]').evaluateAll(els=>els.map(e=>[e.dataset.nodeId,e.dataset.target,e.getAttribute('href')].join(' ')).sort());
    if(actual.length!==expected.length)console.log(s.name,expected.filter(x=>!actual.includes(x)));
    assert.deepEqual(actual,expected);
-   count+=actual.length;
    if(process.env.CLICK_ALL){
      for(const e of edges){
        await p.locator('a[data-node-id="'+e.source+'"]').click();
@@ -60,10 +71,21 @@ test('Linked screens, synthetic state and review controls',async t=>{
      console.log(s.key,edges.length,'links clicked');
    }
  }
- assert.equal(count,246);
- console.log(count,'Figma targets matched');
  await visit(screens[0]);
- await p.getByRole('button',{name:'Knowledge Library',exact:true}).first().click();
+ assert.deepEqual((await paths(get(1653).locator('a'))).sort(),menu.slice(1).sort());
+ await p.getByRole('button',{name:/Search demo modules/}).click();
+ const results=p.locator('dialog section button');
+ assert.deepEqual((await results.allTextContents()).slice(0,6),['Welcome / Home','Cases & Matters',
+   'Evidence & Exhibits','Human Review Queue','Research & Authorities','Client Intake']);
+ assert.equal(await results.count(),12); // Home, five modules and six case records.
+ await p.getByRole('searchbox').fill('Calendar');
+ assert.equal(await results.count(),0);
+ await p.getByRole('searchbox').fill('Research');
+ await results.click();
+ await p.locator('#app[data-ready="5:9388"]').waitFor();
+ await p.keyboard.press('/');
+ await p.getByRole('button',{name:'Welcome / Home'}).click();
+ await p.getByRole('button',{name:'AI Help',exact:true}).click();
  await p.getByRole('dialog').getByText(/No live service/).waitFor();
  await p.keyboard.press('Escape');
  assert.equal((await p.request.get(base+'/data.js')).status(),404);
@@ -76,22 +98,31 @@ test('Linked screens, synthetic state and review controls',async t=>{
  await btn('EX-03, page 2').click();
  await dialog.getByText('Evidence access restricted').waitFor();
  await btn('Back to draft').click();
- await btn('Prepare redacted copy').click();
- await dialog.getByText(/EX-03-RED v1/).first().waitFor();
  await btn('Supervising Attorney').click();
  await btn('EX-03, page 2').click();
  await dialog.getByText('Restricted original',{exact:true}).waitFor();
  await btn('Back to draft').click();
+ await btn('Paralegal').click();
+ await btn('Prepare redacted copy').click();
+ await dialog.getByText(/EX-03-RED v1/).first().waitFor();
+ assert.ok(await btn('Simulate approval').isDisabled());
+ assert.equal((await p.request.post(base+'/simulation/actions/approveq')).status(),403);
+ await btn('Supervising Attorney').click();
  await btn('Simulate approval').click();
  await btn('Open watermarked packet preview').click();
  await dialog.getByText(/NOT FOR FILING OR SENDING/).waitFor();
- assert.equal(await dialog.locator('li').count(),3);
+ assert.deepEqual((await dialog.locator('li strong').allTextContents()).map(x=>x.split(' · ')[0]),
+   ['EX-01','EX-02','EX-03-RED']);
  await btn('Back to draft').click();
  await btn('Simulate draft edit').click();
  await dialog.getByText(/Revision 2/).first().waitFor();
+ assert.equal(await btn('Open watermarked packet preview').count(),0);
  assert.equal(await p.evaluate(async()=> (await fetch('/simulation/preview')).status),409);
  await btn('Reset demo').click();
  await dialog.getByText(/Revision 1/).first().waitFor();
+ await dialog.getByText(/Simulated paralegal/).first().waitFor();
+ assert.ok(await btn('Simulate approval').isDisabled());
+ assert.ok(await btn('Prepare redacted copy').isEnabled());
  await p.keyboard.press('Escape');
  await visit(screens.find(s=>s.key==='cases'));
  await get(6136).locator('input').fill('Sonoran');
@@ -113,8 +144,11 @@ test('Linked screens, synthetic state and review controls',async t=>{
  assert.equal(await p.locator('[data-filterable]:visible').count(),1);
  await click(7557); assert.equal(await get(7557).getAttribute('aria-checked'),'true');
  await p.setViewportSize({width:375,height:1080});
- for(const s of screens){
+ for(const s of process.env.CLICK_ALL?screens:[screens[0],screens.find(s=>s.key==='queue')]){
    await p.goto(base+s.path);
+   await p.locator('.compact summary').click();
+   await checkMenu();
+   if(s.key==='home')assert.deepEqual(await paths(p.locator('.compact section[aria-label] a')),menu.slice(1));
    await p.locator('.compact h1').waitFor();
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),s.key);
  }

@@ -45,3 +45,4 @@ dialog input{width:100%;padding:10px;border:1px solid #cfcac2;border-radius:7px;
 .compact a{font-size:15px}
 .compact p{margin:.4em 0}
 @media(max-width:700px){#status{width:90vw}dialog{padding:18px}}
+.demo-note{position:absolute;top:260px;left:16px;right:16px;margin:0;padding-top:14px;border-top:1px solid #41525e;font-size:14px;color:#d5dde3}

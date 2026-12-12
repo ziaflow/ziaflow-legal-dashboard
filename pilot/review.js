@@ -33,7 +33,7 @@ export function reviewTools({open,button,notice,go,refresh}) {
     const res=await fetch(endpoint+(preview?'preview':'evidence/EX-03/page/2'));
     const doc=parse(await res.text()), title=doc.querySelector('h1')?.textContent||'Unavailable';
     const panel=open(title);
-    for(const node of doc.querySelectorAll('main p,main li,main blockquote,h2,details')){
+    for(const node of doc.querySelectorAll('main > p,main li,main blockquote,h2,details')){
       if(node.querySelector('a'))continue;
       panel.append(node.cloneNode(true));
     }
@@ -50,6 +50,8 @@ export function reviewTools({open,button,notice,go,refresh}) {
     line(current.draft.replace(/EX-03, page 2$/,''));
     box.append(button('EX-03, page 2',()=>documentView(false)));
     line(current.copy);
+    if(!current.prepared)line('Preparing the copy uses a separate prewritten sample. The original stays restricted.');
+    else line('For internal preview only · EX-01 v1, EX-02 v1 and EX-03-RED v1.');
     if(!current.prepared)box.append(button('Prepare redacted copy',()=>change('prepare'),false,current.attorney));
     const approve=button('Simulate approval',()=>change('approveq',current.revision),true,current.disabled);
     box.append(approve);
