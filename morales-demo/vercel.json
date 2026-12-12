@@ -1,9 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/", "destination": "/api/router?demoPath=/" },
-    { "source": "/evidence/EX-03/page/2", "destination": "/api/router?demoPath=/evidence/EX-03/page/2" },
-    { "source": "/preview", "destination": "/api/router?demoPath=/preview" },
-    { "source": "/actions/:action", "destination": "/api/router?demoPath=/actions/:action" }
+    { "source": "/", "destination": "/api/router" }
   ]
 }
