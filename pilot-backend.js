@@ -22,8 +22,12 @@ const sources = [
 const draft = "Hello Elena,\n\nThank you for the crash report and discharge note. If you receive the ambulance run sheet, could you let us know whether it is available for review? Please hold the documents until we confirm a secure way to share them.\n\nThis inquiry is still under review. We have not confirmed representation.";
 
 export function enabled() {
-  return ['preview','production'].includes(process.env.VERCEL_ENV)
-    && process.env.VERCEL_GIT_COMMIT_REF === 'codex/legal-pilot-intake-review'
+  const environment = process.env.VERCEL_ENV;
+  const branch = process.env.VERCEL_GIT_COMMIT_REF;
+  const approvedIntakeRelease = branch === 'codex/legal-pilot-intake-review' &&
+    ['preview','production'].includes(environment);
+  const workflowPreview = environment === 'preview' && branch === 'codex/legal-pilot-matter-workflow';
+  return (approvedIntakeRelease || workflowPreview)
     && process.env.PILOT_PUBLISHABLE_KEY?.startsWith('sb_publishable_');
 }
 

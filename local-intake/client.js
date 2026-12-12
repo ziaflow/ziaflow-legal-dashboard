@@ -1,4 +1,6 @@
 const hosted = document.body.hasAttribute('data-hosted-intake');
+const sampleMode = document.body.hasAttribute('data-sample-intake');
+const fixture = sampleMode ? (await import('/pilot-intake/sample-fixture.js')).inquiry : null;
 const root = hosted ? '/pilot-intake/' : '/local-intake/';
 const style = document.createElement('link');
 style.rel = 'stylesheet';
@@ -6,13 +8,29 @@ style.href = root+'intake.css';
 document.head.append(style);
 
 export function intakeTools({open, button, go, make, panel, notice, refresh, rename}) {
-  let active = false;
+  let active = Boolean(fixture), sourceQuery = '';
+  const sampleSources = fixture?.sources.map(({id,title,fact})=>({id,title,fact}));
+  const sampleReview = fixture ? {
+    item:'sample-review', summary:sampleSources, draft:fixture.draft, status:'unsent'
+  } : null;
   rename(4796, hosted?'Open inquiry':'Open sample');
   rename(7125, 'DEMO-01 · Intake follow-up');
   rename(7123, hosted?'Unsent only':'Local only');
   rename(7130, 'Review only');
+  if (sampleMode) {
+    rename(7121, 'Unsent');
+    rename(7132, '3 sample sources');
+  }
 
   async function request(path, data) {
+    if(fixture){
+      if(path==='inquiry') return {id:fixture.id,subject:fixture.subject,sources:sampleSources,review:sampleReview};
+      if(path.startsWith('source/')){
+        const source=fixture.sources.find(({id})=>path==='source/'+id);
+        return source ? {title:source.title,content:source.text} : null;
+      }
+      return null; // Sample mode has no API writes, login or session.
+    }
     const response = await fetch(root + path, data === undefined ? {} : {
       method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
     });
@@ -83,7 +101,7 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
     await refresh();
   }
 
-  async function source(ref, queue) {
+  async function source(ref, from) {
     const result = await request('source/' + ref.id);
     if (!result || result.denied) {
       panel.close();
@@ -93,7 +111,51 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
     const box = open(result.title);
     const excerpt = make('blockquote',result.content);
     excerpt.className = 'intake-text';
-    box.append(excerpt,button(queue ? 'Back to review' : 'Back to inquiry',()=>show(queue)));
+    const back = from === 'search' ? 'Back to search' : from === 'evidence' ? 'Back to inquiry sources' : from === 'review' ? 'Back to review' : 'Back to inquiry';
+    box.append(excerpt,button(back,()=>from === 'search' ? searchSample() : from === 'evidence' ? showSources() : show(from === 'review')));
+  }
+
+  function searchSample() {
+    const box = open('Find in sample records');
+    const input = make('input');
+    input.type = 'search';
+    input.id = 'sample-source-search';
+    input.value = sourceQuery;
+    const label = make('label','Search the inquiry and attachments');
+    label.htmlFor = input.id;
+    const status = make('p');
+    status.setAttribute('role','status');
+    const results = make('ul');
+    const renderMatches = () => {
+      sourceQuery = input.value;
+      const terms = sourceQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = fixture.sources.filter(source=>terms.every(term=>
+        (source.title+' '+source.text).toLowerCase().includes(term)));
+      status.textContent = terms.length === 0 ? 'Showing all three sample records.' :
+        hits.length ? hits.length+(hits.length===1?' matching record.':' matching records.') :
+        'No matching records. Try another word; the demo does not infer missing facts.';
+      results.replaceChildren(...hits.map(ref=>{
+        const item=make('li');
+        item.append(button(ref.title,()=>source(ref,'search')));
+        const matchedLine = ref.text.split('\n').find(line=>line.trim() &&
+          terms.some(term=>line.toLowerCase().includes(term)));
+        if(matchedLine)item.append(make('p',matchedLine));
+        return item;
+      }));
+    };
+    input.addEventListener('input',renderMatches);
+    box.append(make('p','Searches the three fictional records only. No web or legal research.'),label,input,status,results);
+    renderMatches();
+    input.focus();
+  }
+
+  async function showSources() {
+    const record = await request('inquiry');
+    if (!record || record.denied) return refresh();
+    const box = open(record.id + ' · Inquiry sources');
+    box.append(make('p','Synthetic intake documents. The possible matter match has not been confirmed.'));
+    for (const ref of record.sources) box.append(button(ref.title,()=>source(ref,'evidence')));
+    box.append(button('Return to Client Intake',()=>go('/intake')));
   }
 
   async function show(queue) {
@@ -112,7 +174,7 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
       const body = make('blockquote',message.content);
       body.className = 'intake-text';
       box.append(make('strong',record.id + ' · ' + message.title),body,make('h3','Two synthetic attachments'));
-      for (const ref of sources.filter(s=>s.id !== 'message')) box.append(button(ref.title,()=>source(ref,false)));
+      for (const ref of sources.filter(s=>s.id !== 'message')) box.append(button(ref.title,()=>source(ref,'inquiry')));
       box.append(make('p','The sample uses a prewritten summary and follow-up. A possible matter match still needs attorney review. Nothing will be sent.'));
       if (review) box.append(button('View in Human Review Queue',()=>go('/queue'),true));
       else box.append(button('Prepare for attorney review',async event=>{
@@ -129,17 +191,17 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
       return;
     }
     const box = open(record.id + ' · Intake follow-up');
-    box.append(make('small','Awaiting attorney review · ' + review.item.slice(0,8)),make('h3','Intake summary'));
+    box.append(make('small',sampleMode?'Sample review · Prewritten':('Awaiting attorney review · ' + review.item.slice(0,8))),make('h3','Intake summary'));
     for (const ref of review.summary) {
       const row = make('div');
       row.className = 'intake-citation';
-      row.append(make('span',ref.fact),button(ref.title,()=>source(ref,true)));
+      row.append(make('span',ref.fact),button(ref.title,()=>source(ref,'review')));
       box.append(row);
     }
     const draft = make('blockquote',review.draft);
     draft.className = 'intake-text';
     box.append(make('h3','Follow-up · Unsent'),draft,
-      make('small','Potential matter match unresolved · Sending disabled'),
+      make('small','Prewritten demo draft · Potential matter match unresolved · Sending disabled'),
       make('p'),button('Return to Client Intake',()=>go('/intake')));
   }
 
@@ -159,17 +221,45 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
     strip.setAttribute('aria-label','Synthetic intake');
     const info = make('div');
     const queue = key === 'queue';
-    info.append(make('small',hosted?'Synthetic intake · No delivery':'Local fixture · SQLite · No delivery'),
-      make('strong',record?.denied?'Signed in · Access denied for this matter':!active ? 'Sign in to review fictional inquiries' :
+    const evidence = key === 'evidence';
+    const cases = key === 'cases';
+    info.append(make('small',sampleMode?'Fictional walkthrough · No account or live records':hosted?'Synthetic intake · No delivery':'Local fixture · SQLite · No delivery'),
+      make('strong',record?.denied?'Signed in · Access denied for this matter':!active ? 'Sign in to review the synthetic intake' :
         queue && !queued ? 'No drafts awaiting review' :
-        queue ? 'DEMO-01 · Intake follow-up · Unsent' : 'DEMO-01 · ' + record.subject));
+        queue ? 'DEMO-01 · Intake follow-up · Unsent' :
+        evidence ? 'DEMO-01 · Inquiry sources' :
+        cases ? 'DEMO-01 · Intake awaiting matter match' : 'DEMO-01 · ' + record.subject));
     strip.append(info);
     if (record?.denied) strip.append(button('Sign out',logout));
     else if (!active) strip.append(button('Sign in as reviewer',login,true));
-    else strip.append(button(queue ? queued ? 'Review follow-up' : 'Go to Client Intake' : 'Open message',
-      ()=>show(queue),true),button('Sign out',logout));
+    else {
+      const nav = make('nav');
+      nav.setAttribute('aria-label','DEMO-01 workflow');
+      for (const [step, path, label] of [
+        ['cases','/cases','Cases & Matters'],
+        ['intake','/intake','Client Intake'],
+        ['evidence','/evidence','Inquiry sources'],
+        ['queue','/queue','Human Review Queue']
+      ]) {
+        const item = make('a',label);
+        item.href = sampleMode ? path+'?sample=1' : path;
+        if (step === key) item.setAttribute('aria-current','page');
+        item.onclick = event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          go(path);
+        };
+        nav.append(item);
+      }
+      strip.append(button(cases ? 'Open DEMO-01 intake' :
+        evidence ? 'View inquiry sources' : queue ? queued ? 'Review follow-up' : 'Go to Client Intake' : 'Open message',
+      ()=>cases ? go('/intake') : evidence ? showSources() : show(queue),true));
+      if(sampleMode)strip.append(button('Find in sample records',searchSample));
+      else strip.append(button('Sign out',logout));
+      strip.append(nav);
+    }
     return strip;
   }
 
-  return {bar,show};
+  return {bar,show,searchSample};
 }

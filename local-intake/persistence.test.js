@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {createServer} from 'node:http';
 import pilot from '../api/pilot.js';
+import {enabled} from '../pilot-backend.js';
 import {once} from 'node:events';
 import {mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -52,7 +53,8 @@ test('local only · reviewer, draft and three exact sources survive a fresh sess
   const record = async () => (await page.request.get(api('inquiry'))).json();
   const post = (name,data={}) => page.request.post(api(name),{headers:{origin:base},data});
 
-  await start('/intake',1280);
+  await start('/cases',1280);
+  assert.equal(await page.getByRole('navigation',{name:'DEMO-01 workflow'}).count(),0);
   assert.equal((await page.request.get(api('source/report'))).status(),401);
   assert.equal((await post('prepare')).status(),401);
   assert.equal((await post('login',{name:'reviewer',password:'invalid'})).status(),401);
@@ -61,6 +63,13 @@ test('local only · reviewer, draft and three exact sources survive a fresh sess
   assert.equal((await record()).review,undefined);
   assert.equal((await page.request.get(api('fixture.js'))).status(),404);
   assert.equal((await page.request.post(api('prepare'),{data:{},headers:{origin:'https://example.invalid'}})).status(),403);
+  await click('Open DEMO-01 intake');
+  await page.getByRole('navigation',{name:'DEMO-01 workflow'}).getByRole('link',{name:'Inquiry sources'}).click();
+  await click('View inquiry sources');
+  await click(inquiry.sources[1].title);
+  assert.equal(await page.getByRole('dialog').locator('blockquote').textContent(),inquiry.sources[1].text);
+  await click('Back to inquiry sources');
+  await click('Return to Client Intake');
   await click('Open message');
   let dialog = page.getByRole('dialog');
   assert.equal(await dialog.locator('blockquote').textContent(),inquiry.sources[0].text);
@@ -131,4 +140,24 @@ test('the ordinary Vercel adapter cannot serve the loopback fixture or API', asy
   for (const path of ['client.js','fixture.js','inquiry','source/report','source/discharge','prepare']) {
     assert.equal((await route('local-intake/' + path)).status,404);
   }
+});
+
+test('new workflow branch enables hosted intake in Preview only', t => {
+  const vars = ['VERCEL_ENV','VERCEL_GIT_COMMIT_REF','PILOT_PUBLISHABLE_KEY'];
+  const before = vars.map(k=>[k,process.env[k]]);
+  t.after(()=>{for(const [key,value] of before) {
+    if(value === undefined) delete process.env[key]; else process.env[key]=value;
+  }});
+  process.env.PILOT_PUBLISHABLE_KEY='sb_publishable_fixture';
+  process.env.VERCEL_GIT_COMMIT_REF='codex/legal-pilot-matter-workflow';
+  process.env.VERCEL_ENV='preview';
+  assert.equal(enabled(),true);
+  process.env.VERCEL_ENV='production';
+  assert.equal(enabled(),false);
+  process.env.VERCEL_GIT_COMMIT_REF='codex/legal-pilot-intake-review';
+  assert.equal(enabled(),true);
+  process.env.VERCEL_GIT_COMMIT_REF='unrelated';
+  assert.equal(enabled(),false);
+  process.env.VERCEL_ENV='preview';
+  assert.equal(enabled(),false);
 });

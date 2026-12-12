@@ -16,6 +16,11 @@ for (const name of ['liberation400.ttf','liberation700.ttf','sans400.woff2','san
 }
 const shell=read('./index.html');
 const hostedPage=shell.toString().replace('<body>', '<body data-hosted-intake>');
+const samplePage=hostedPage.replace('data-hosted-intake','data-hosted-intake data-sample-intake');
+const sampleAsset='/pilot-intake/sample-fixture.js';
+const sampleFixture=['text/javascript',read('./local-intake/fixture.js')];
+const sampleAvailable=()=>process.env.VERCEL_ENV==='preview' &&
+  process.env.VERCEL_GIT_COMMIT_REF==='codex/legal-pilot-matter-workflow';
 const intakeAssets=new Map([
   ['/pilot-intake/client.js',['text/javascript',read('./local-intake/client.js')]],
   ['/pilot-intake/intake.css',['text/css',read('./local-intake/intake.css')]]
@@ -27,6 +32,11 @@ export default function handler(req,res,page=shell) {
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','same-origin');
   res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
+  const sample=sampleAvailable();
+  if(path===sampleAsset){
+    if(!sample||!['GET','HEAD'].includes(req.method)){res.writeHead(404);return res.end('Unavailable');}
+    res.writeHead(200,{'Content-Type':sampleFixture[0]});return res.end(sampleFixture[1]);
+  }
   if(enabled()){
     if(path.startsWith('/pilot-intake/')&&!intakeAssets.has(path))
       return handleIntake(req,res,path.slice('/pilot-intake/'.length));
@@ -35,13 +45,14 @@ export default function handler(req,res,page=shell) {
       res.writeHead(404);return res.end('Rehearsal is available only on its separate preview.');
     }
   } else if(process.env.VERCEL_ENV==='production'){res.writeHead(503);return res.end('Preview only');}
+  if(sample && url.searchParams.get('sample')==='1')page=samplePage;
   if(path.startsWith('/simulation/')) {
     const operation=path.slice('/simulation'.length);
     if (/^\/(?:review\.html|evidence\/EX-03\/page\/2|preview|actions\/(?:attorney|paralegal|prepare|approveq|editq|reset))$/.test(operation))
       return rehearsal(req,res,operation);
   }
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end();}
-  const file=pages.has(path)?['text/html',page]:files.get(path)??(enabled()?intakeAssets.get(path):null);
+  const file=pages.has(path)?['text/html',page]:files.get(path)??((enabled()||sample)?intakeAssets.get(path):null);
   if(!file){res.writeHead(404);return res.end('Unavailable');}
   res.writeHead(200,{'Content-Type':file[0]});res.end(file[1]);
 }
