@@ -64,8 +64,9 @@ function send(res, status, body = '', headers = {}) {
   res.end(body);
 }
 
+const target = (view, localPath) => remote ? '/api/router?view='+view : localPath;
 const form = (verb, label, disabled = false) =>
-  '<form method="post" action="/actions/'+verb+'"><button'+(disabled ? ' disabled' : '')+'>'+label+'</button></form>';
+  '<form method="post" action="'+target(verb, '/actions/'+verb)+'"><button'+(disabled ? ' disabled' : '')+'>'+label+'</button></form>';
 const css = `
 :root{color:#242327;background:#f6f4f1;font:16px/1.55 system-ui,sans-serif;--accent:#8b243b}
 *{box-sizing:border-box}body{margin:0}header{background:#27232a;color:white;padding:1rem clamp(1rem,5vw,4rem)}
@@ -92,8 +93,8 @@ function home(s) {
     : 'The prepared copy is ready. An attorney must approve this draft revision before preview.';
   return page('Morales Matter Detail', '<span class="eyebrow">Matter Detail</span><h1>Morales Matter</h1><p>Follow a draft statement to its evidence and see what must happen before internal review.</p>'+
     '<section class="card"><h2>Simulated role: '+esc(attorney ? 'Attorney' : 'Paralegal')+'</h2><div class="actions">'+form('paralegal','Use paralegal view',!attorney)+form('attorney','Use attorney view',attorney)+'</div></section>'+
-    '<div class="grid"><div><section class="card"><h2>Draft revision '+s.rev+'</h2><blockquote>'+esc(drafts[(s.rev - 1) % drafts.length])+'</blockquote><p><a href="/evidence/EX-03/page/2">Inspect EX-03, page 2</a> · Original restricted to the simulated attorney</p>'+form('edit','Simulate a draft edit')+'</section>'+
-    '<section class="card"><h2>Review and internal packet</h2><p class="badge">'+status+'</p><p>'+next+'</p><div class="actions">'+form('prepare','Prepare redacted copy',s.prepared)+form('approve','Approve exact version',!s.prepared||!attorney||isApproved)+(isApproved && attorney ? '<a href="/preview">Preview internal packet</a>' : '')+'</div></section></div>'+
+    '<div class="grid"><div><section class="card"><h2>Draft revision '+s.rev+'</h2><blockquote>'+esc(drafts[(s.rev - 1) % drafts.length])+'</blockquote><p><a href="'+target('original','/evidence/EX-03/page/2')+'">Inspect EX-03, page 2</a> · Original restricted to the simulated attorney</p>'+form('edit','Simulate a draft edit')+'</section>'+
+    '<section class="card"><h2>Review and internal packet</h2><p class="badge">'+status+'</p><p>'+next+'</p><div class="actions">'+form('prepare','Prepare redacted copy',s.prepared)+form('approve','Approve exact version',!s.prepared||!attorney||isApproved)+(isApproved && attorney ? '<a href="'+target('preview','/preview')+'">Preview internal packet</a>' : '')+'</div></section></div>'+
     '<aside><section class="card"><h2>Evidence &amp; Exhibits</h2><ul><li>EX-01 · Incident summary</li><li>EX-02 · Delivery receipt</li><li>EX-03 · Restricted original</li><li>EX-03-RED · '+(s.prepared?'Separate demo copy prepared':'Not prepared')+'</li></ul></section>'+
     '<section class="card"><details><summary>Ask the Workbench</summary><p>Authority search not available.</p></details></section></aside></div>');
 }
