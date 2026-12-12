@@ -1,0 +1,20 @@
+.intake-strip {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  padding:14px 24px;
+  background:#fcfbf9;
+  border-bottom:1px solid #d4d0ca;
+}
+.intake-strip div {display:grid;flex:1 1 260px}
+.intake-strip strong {font:600 18px/1.35 "Source Serif 4",serif}
+.intake-strip small {color:#80532e;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.intake-strip button {padding:9px 14px;border:1px solid #c9c4ba;border-radius:7px;background:white}
+.intake-strip .primary {background:#84532d;border-color:#84532d;color:white}
+.intake-text {margin:12px 0;padding:14px 16px;white-space:pre-wrap;background:#f2eee7;border-left:3px solid #84532d}
+.intake-citation {padding:8px 0;border-bottom:1px solid #ddd7cd}
+.intake-citation button {display:block;padding:3px 0;background:none;border:0;color:#754720;text-decoration:underline}
+@media(max-width:760px){.intake-strip{padding:14px 16px}.intake-strip div{flex-basis:100%}}
+#panel form:has(#reviewer-email){display:grid;gap:10px}
+#panel form:has(#reviewer-email) input{padding:10px;border:1px solid #c9c4ba;border-radius:6px;min-width:0}

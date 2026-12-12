@@ -4,7 +4,7 @@
   "installCommand": "",
   "functions": {
     "api/pilot.js": {
-      "includeFiles": "{index.html,pilot/**,legal-rehearsal/assets/*.{ttf,woff2}}"
+      "includeFiles": "{index.html,local-intake/client.js,local-intake/intake.css,pilot/**,legal-rehearsal/assets/*.{ttf,woff2}}"
     }
   },
   "rewrites": [

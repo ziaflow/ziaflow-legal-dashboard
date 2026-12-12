@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
+    "start:intake": "node local-intake/server.js",
+    "test:intake": "node --test local-intake/persistence.test.js",
     "test": "node --test pilot/platform.test.js"
   },
   "devDependencies": {

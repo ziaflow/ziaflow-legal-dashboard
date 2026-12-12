@@ -30,3 +30,30 @@ Set `CHROMIUM_PATH` to use an existing Chromium installation. Set `ROUTER_TEST=1
 ## Deployment
 
 Use an authenticated, protected Vercel preview only. Use the root configuration with the API allowlist and the minimal public directory. Configure a dedicated sensitive preview-only `MORALES_DEMO_SIGNING_KEY` of at least 32 characters for the review simulation. Production requests fail closed. Keep the existing rehearsal project and its configuration separate.
+
+## Local synthetic intake
+
+The optional loopback server adds a fictional follow-up to DEMO-01 in **Client Intake**. It uses Node 24's built-in SQLite and a disposable local reviewer account. The standard server and Vercel adapter leave this feature off. There is no hosted Supabase connection, inbox, upload, outbound delivery, conflict clearance or approval action for this draft.
+
+Run with Node 24 and the existing dependencies. Choose a throwaway password of at least 16 characters. Do not reuse an account password.
+
+```bash
+read -rs -p 'Disposable fixture password > ' PILOT_LOCAL_PASSWORD
+PILOT_LOCAL_PASSWORD="$PILOT_LOCAL_PASSWORD" npm run start:intake
+unset PILOT_LOCAL_PASSWORD
+```
+
+1. Open http://127.0.0.1:4181/intake and sign in as the local reviewer. Choose **Open message** and inspect the two fictional attachments.
+2. Select **Prepare for attorney review**. This saves one pending item with a prewritten summary and unsent follow-up. Preparing it again returns the same record.
+3. In **Human Review Queue**, choose **Review follow-up** or the **DEMO-01** proposal. Each summary point opens its message or attachment excerpt. The separate role selector controls only the existing simulation.
+4. Close the dialog and sign out. Open http://127.0.0.1:4181/queue in a fresh browser profile and sign back in. The item identifier, source text and draft should match. Sessions expire after 30 minutes or when the server stops. The fictional records remain in the ignored `.local-intake/reviewer.sqlite` file.
+
+Run `npm run test:intake` with the same Chromium setup as above. The focused test uses a temporary database, signs out, restarts the server, and checks a fresh browser context. It also checks access denial for another local account and isolation from the Vercel adapter. This tests local persistence only. Hosted acceptance requires a verified, dedicated Legal Pilot Supabase project with reviewer-scoped records, private attachments and a fresh authenticated session on the protected preview.
+
+## Hosted synthetic intake
+
+On the intake branch the Vercel function uses the verified Zia Legal project only. Set PILOT_PUBLISHABLE_KEY to its publishable key. The browser uses same-origin endpoints with a secure HttpOnly session cookie. Requests to the database and private Storage run as the signed-in user. No service key is needed. The local server and its SQLite fixture remain separate.
+
+The migration in db/migrations was applied to the dedicated synthetic database. Provision the private pilot-demo-01 bucket with report.txt and discharge.txt from the two synthetic excerpts before use. Provision confirmed test accounts in Supabase Auth without invitations. Assign only the authorized UUID in pilot_private.grants for DEMO-01. Neither a role picker nor user metadata creates access.
+
+From Client Intake sign in, open the message and prepare it for review. The stored summary and follow-up are prewritten. The queue accepts one unsent row per matter. Signing out invalidates the session. Sign back in from Human Review Queue to reopen the saved draft and its three citations. The separate Medical Specials simulation remains preview-only. No external delivery or real intake is supported.
