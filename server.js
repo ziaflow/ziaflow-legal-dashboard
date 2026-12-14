@@ -20,7 +20,7 @@ const samplePage=hostedPage.replace('data-hosted-intake','data-hosted-intake dat
 const sampleAsset='/pilot-intake/sample-fixture.js';
 const sampleFixture=['text/javascript',read('./local-intake/fixture.js')];
 const sampleAvailable=()=>process.env.VERCEL_ENV==='preview' &&
-  process.env.VERCEL_GIT_COMMIT_REF==='codex/legal-pilot-matter-workflow';
+  ['codex/legal-pilot-matter-workflow','codex/legal-expense-ledger'].includes(process.env.VERCEL_GIT_COMMIT_REF);
 const intakeAssets=new Map([
   ['/pilot-intake/client.js',['text/javascript',read('./local-intake/client.js')]],
   ['/pilot-intake/intake.css',['text/css',read('./local-intake/intake.css')]]

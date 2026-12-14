@@ -1,6 +1,7 @@
 const hosted = document.body.hasAttribute('data-hosted-intake');
 const sampleMode = document.body.hasAttribute('data-sample-intake');
-const fixture = sampleMode ? (await import('/pilot-intake/sample-fixture.js')).inquiry : null;
+const sample = sampleMode ? await import('/pilot-intake/sample-fixture.js') : null;
+const fixture = sample?.inquiry;
 const root = hosted ? '/pilot-intake/' : '/local-intake/';
 const style = document.createElement('link');
 style.rel = 'stylesheet';
@@ -115,6 +116,30 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
     box.append(excerpt,button(back,()=>from === 'search' ? searchSample() : from === 'evidence' ? showSources() : show(from === 'review')));
   }
 
+  function showLedger() {
+    const {lines, records, followUp} = fixture.ledger;
+    const box = open('Repair and medical expenses');
+    const dollars = cents => (cents / 100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+    let subtotal = 0;
+    for (const line of lines) {
+      const paid = sample.verifiedPayments(line, records);
+      subtotal += paid;
+      box.append(make('h3',line.title),make('p',line.description));
+      if (paid) box.append(make('strong',dollars(paid) + ' verified insurance payment'));
+      for (const id of line.sources) {
+        const record = records.find(item => item.id === id);
+        box.append(button(record.title,() => {
+          const detail = open(record.title);
+          detail.append(make('blockquote',record.text),button('Back to expenses',showLedger));
+        }));
+      }
+    }
+    box.append(make('p','Partial subtotal of verified payments · ' + dollars(subtotal)),
+      make('p','Missing record · Itemized hospital statement with payment history'),
+      make('h3','Prewritten follow-up · Unsent'),make('blockquote',followUp),
+      button('Back to inquiry',() => show(false)));
+  }
+
   function searchSample() {
     const box = open('Find in sample records');
     const input = make('input');
@@ -176,6 +201,7 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
       box.append(make('strong',record.id + ' · ' + message.title),body,make('h3','Two synthetic attachments'));
       for (const ref of sources.filter(s=>s.id !== 'message')) box.append(button(ref.title,()=>source(ref,'inquiry')));
       box.append(make('p','The sample uses a prewritten summary and follow-up. A possible matter match still needs attorney review. Nothing will be sent.'));
+      if (sampleMode) box.append(button('Repair and medical expenses',showLedger));
       if (review) box.append(button('View in Human Review Queue',()=>go('/queue'),true));
       else box.append(button('Prepare for attorney review',async event=>{
         const prepare = event.currentTarget;
