@@ -6,7 +6,7 @@ import {chromium} from 'playwright';
 import pilot from '../api/pilot.js';
 
 test('preview sample opens the case, source and unsent draft without login or private API access', async t=>{
-  Object.assign(process.env,{VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'codex/legal-pilot-matter-workflow',PILOT_PUBLISHABLE_KEY:'sb_publishable_fixture'});
+  Object.assign(process.env,{VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'codex/legal-expense-ledger',PILOT_PUBLISHABLE_KEY:'sb_publishable_fixture'});
   const server=createServer((req,res)=>{
     const url=new URL(req.url,'http://localhost');
     url.searchParams.set('route',url.pathname.slice(1));
@@ -45,6 +45,21 @@ test('preview sample opens the case, source and unsent draft without login or pr
     await click('Crash report · p. 1');
     assert.match(await page.getByRole('dialog').innerText(),/FICTIONAL CRASH REPORT/);
     await click('Back to inquiry');
+    await click('Repair and medical expenses');
+    const dialog = page.getByRole('dialog');
+    assert.match(await dialog.innerText(), /Partial subtotal of verified payments · \$750\.00/);
+    assert.match(await dialog.innerText(), /Missing record · Itemized hospital statement/);
+    assert.match(await dialog.innerText(), /Prewritten follow-up · Unsent/);
+    for (const [label, excerpt] of [
+      ['Repair estimate · p. 1, item R1','RE-14'],
+      ['Insurance remittance · p. 2, row 4','INS-17'],
+      ['Explanation of benefits · p. 1, service M1','Emergency department service M1']
+    ]) {
+      await click(label);
+      assert.ok((await dialog.locator('blockquote').innerText()).includes(excerpt));
+      await click('Back to expenses');
+    }
+    await click('Back to inquiry');
     await click('View in Human Review Queue');
     await page.getByRole('button',{name:/DEMO-01 · Intake follow-up/}).first().click();
     assert.match(await page.getByRole('dialog').innerText(),/Follow-up · Unsent/);
@@ -54,7 +69,10 @@ test('preview sample opens the case, source and unsent draft without login or pr
     assert.deepEqual(privateReads,[]);
     await page.close();
   }
+  assert.equal((await fetch(base+'/pilot-intake/inquiry')).status,404);
+  process.env.VERCEL_GIT_COMMIT_REF='codex/legal-pilot-matter-workflow';
   assert.equal((await fetch(base+'/pilot-intake/inquiry')).status,401);
+  assert.equal((await fetch(base+'/pilot-intake/sample-fixture.js')).status,200);
   process.env.VERCEL_ENV='production';
   assert.equal((await fetch(base+'/pilot-intake/sample-fixture.js')).status,404);
   assert.equal((await fetch(base+'/cases?sample=1')).status,503);
