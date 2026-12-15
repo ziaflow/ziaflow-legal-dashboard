@@ -42,6 +42,7 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
       active = false;
       return null;
     }
+    if (response.status===409) return response.json();
     if (!response.ok) throw Error('Intake unavailable. Try again from Client Intake.');
     return response.json();
   }
@@ -203,6 +204,44 @@ export function intakeTools({open, button, go, make, panel, notice, refresh, ren
     box.append(make('h3','Follow-up · Unsent'),draft,
       make('small','Prewritten demo draft · Potential matter match unresolved · Sending disabled'),
       make('p'),button('Return to Client Intake',()=>go('/intake')));
+    if (!hosted && !sampleMode) {
+      const state = await request('packet/inspect',{});
+      if (!state?.fingerprint) return login();
+      const editor = make('textarea');
+      editor.setAttribute('aria-label','Synthetic follow-up draft');
+      editor.value = review.draft;
+      const authority = make('input');
+      authority.setAttribute('aria-label','Synthetic authority');
+      authority.value = state.authority;
+      box.append(make('h3','Internal synthetic packet · Revision '+state.revision),editor,authority,
+        make('p',state.reasons.join(' ') || (state.approved?'Approved':'Ready for reviewer approval')));
+      box.append(button('Save revision',async()=>{
+        const result = await request('packet/edit',{revision:state.revision,draft:editor.value,authority:authority.value});
+        if (result?.blocked) notice(result.blocked);
+        await show(true);
+      }));
+      const act = button(state.approved?'Download internal packet':'Approve revision',async()=>{
+        if (!state.approved) {
+          const result = await request('packet/approve',{fingerprint:state.fingerprint});
+          if (result?.blocked) notice(result.blocked);
+          return show(true);
+        }
+        const response = await fetch(root+'packet/export',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({fingerprint:state.fingerprint})});
+        if (!response.ok) return show(true);
+        const url = URL.createObjectURL(await response.blob());
+        const link = make('a','Download');
+        link.href=url;
+        link.download='DEMO-01-internal.json';
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      });
+      act.disabled=Boolean(state.reasons.length);
+      const dirty=()=>{act.disabled=true;};
+      editor.oninput=dirty;
+      authority.oninput=dirty;
+      box.append(act);
+    }
   }
 
   async function bar(key) {

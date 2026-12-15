@@ -69,6 +69,20 @@ export function startLocal({filename, passwords, port = 0}) {
       const reviewer = sessions.get(token)?.name;
       if (!reviewer) return reply(401);
       let result;
+      const packetAction = /^packet\/(inspect|approve|edit|export)$/.exec(path)?.[1];
+      if (post && packetAction) {
+        let body = '';
+        for await (const chunk of req) {
+          body += chunk;
+          if (body.length > 16384) return reply(413);
+        }
+        const packet = store.packet(reviewer,packetAction,JSON.parse(body));
+        if (!packet) return reply(404);
+        if (packet.blocked) return reply(409,packet);
+        if (packetAction !== 'export') return reply(200,packet);
+        res.writeHead(200, {'Content-Type':'application/json', 'Content-Disposition':'attachment; filename="DEMO-01-internal.json"'});
+        return res.end(packet.body);
+      }
       if (!post && path === 'inquiry') result = store.get(reviewer);
       else if (post && path === 'prepare') result = store.prepare(reviewer);
       else if (!post && /^source\/[a-z]+$/.test(path)) result = store.source(reviewer, path.slice(7));
