@@ -1,58 +1,62 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"UwnyicdMHAYDG8zZBVfXoK",debug:true});</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="/favicon.png">
-<title>ZiaFlow Legal — Practice overview</title>
-<link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-<div class="app">
-  <aside class="sidebar" aria-label="Primary navigation">
-    <div class="brand">
-      <span class="brand-mark">ZL</span>
-      <span class="brand-text">ZiaFlow Legal<small>PRACTICE OVERVIEW</small></span>
-    </div>
-    <div class="demo-pill">FICTIONAL DEMO DATA</div>
-    <nav class="nav">
-      <button class="nav-item is-active" data-view="overview">Overview</button>
-      <button class="nav-item" data-view="cases">Cases</button>
-      <button class="nav-item" data-view="files">Files &amp; Evidence</button>
-      <button class="nav-item" data-view="research">Research &amp; Library</button>
-      <button class="nav-item" data-view="calendar">Calendar &amp; Submissions</button>
-      <button class="nav-item" data-view="templates">Templates</button>
-      <button class="nav-item" data-view="communications">Communications</button>
-      <button class="nav-item" data-view="directory">Court &amp; Directory</button>
-    </nav>
-    <div class="sidebar-foot">
-      <span class="dot"></span> Local demo
-      <small>No live accounts connected. Data stays in this browser.</small>
-    </div>
-  </aside>
-  <main class="main">
-    <header class="topbar">
-      <div class="topbar-left">
-        <span class="crumb">Practice</span><span class="slash">/</span><span id="view-title">Overview</span>
-      </div>
-      <div class="topbar-right">
-        <input id="global-search" class="search" type="search" placeholder="Search records…" aria-label="Global search">
-        <span class="demo-tag">Demo only</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf9f6" />
+    <meta
+      name="description"
+      content="Trace draft claims to their sources in the ZiaFlow litigation workbench."
+    />
+    <title>Litigation workbench · ZiaFlow Legal</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/workbench.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/" aria-label="ZiaFlow Legal home"
+          ><i data-icon="scale"></i>ZiaFlow <small>LEGAL</small></a
+        >
+        <nav aria-label="Workspace navigation">
+          <button data-tab="Overview">Overview</button
+          ><button data-tab="Records">Records</button
+          ><button data-tab="Draft">Draft</button
+          ><button data-tab="Review">Review</button>
+        </nav>
+        <span class="workspace">Litigation team</span
+        ><button class="avatar" data-team aria-label="View assigned attorney">
+          EV
+        </button>
       </div>
     </header>
-    <div class="content" id="content"></div>
-  </main>
-</div>
-
-<div id="modal" class="modal" hidden>
-  <div class="modal-backdrop" data-close="1"></div>
-  <div class="modal-panel" role="dialog" aria-modal="true">
-    <button class="modal-close" data-close="1" aria-label="Close">×</button>
-    <div id="modal-body"></div>
-  </div>
-</div>
-
-<script type="module" src="/app.js"></script>
-</body>
+    <main>
+      <div class="head">
+        <div>
+          <div class="eyebrow"><span class="rule"></span> TEAM WORKSPACE</div>
+          <h1 id="title">Litigation workbench</h1>
+          <p id="subtitle">From the case record to a defensible draft.</p>
+        </div>
+        <button class="primary" id="intake">
+          <i data-icon="plus"></i> New intake
+        </button>
+      </div>
+      <section id="view" aria-live="polite"></section>
+    </main>
+    <dialog id="detail">
+      <div id="dialogBody"></div>
+      <button
+        class="close"
+        aria-label="Close dialog"
+        onclick="this.closest('dialog').close()"
+      >
+        ×
+      </button>
+    </dialog>
+    <footer>
+      ZiaFlow Legal <span>Fictional matter · Session preview</span
+      ><a href="/practice.html">Practice dashboard ↗</a>
+    </footer>
+    <script type="module" src="/workbench.js"></script>
+  </body>
 </html>
